@@ -53,36 +53,3 @@ for (const section of document.querySelectorAll('[data-filter-area]')) {
   section.querySelector('.filter-bar').hidden = false;
   count.hidden = false;
 }
-
-const originalProse = [...document.querySelectorAll([
-  '.hero-summary',
-  '.section-head > p',
-  '.area-card p',
-  '.project-card p:not(.tag):not(:has(cite))',
-  '.career-list div > p',
-  '.background-note',
-  '.methods-intro p',
-  '.method-list p',
-].join(', '))];
-const copyStatus = document.querySelector('.copy-status');
-let copyStatusTimer;
-
-document.addEventListener('copy', (event) => {
-  if (event.target instanceof Element && event.target.closest('input, textarea, [contenteditable]')) return;
-
-  const selection = window.getSelection();
-  if (!selection || selection.isCollapsed) return;
-
-  for (let index = 0; index < selection.rangeCount; index += 1) {
-    const range = selection.getRangeAt(index);
-    if (!originalProse.some(paragraph => range.intersectsNode(paragraph))) continue;
-
-    event.preventDefault();
-    copyStatus.textContent = 'Please request permission before republishing original site text.';
-    window.clearTimeout(copyStatusTimer);
-    copyStatusTimer = window.setTimeout(() => {
-      copyStatus.textContent = '';
-    }, 5000);
-    break;
-  }
-});
