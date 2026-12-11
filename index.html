@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#111820">
+  <meta name="theme-color" content="#f8faf7">
   <meta name="description" content="Oleksandr Galychyn’s research at York University and beyond, including work on energy, land, trade, water, transport, and the circular economy.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Oleksandr Galychyn · Ecological Economics">
   <meta property="og:description" content="Research on energy use, land and trade, and the circular economy.">
   <title>Oleksandr Galychyn · Ecological Economics</title>
   <link rel="icon" href="assets/monogram.png">
-  <link rel="stylesheet" href="styles.css?v=20261211">
+  <link rel="stylesheet" href="styles.css?v=20261211-design">
   <script src="site.js" defer></script>
 </head>
 <body>
@@ -21,11 +21,11 @@
         <span class="monogram" aria-hidden="true">OG</span><span>Oleksandr Galychyn</span>
       </a>
       <nav class="primary-nav" aria-label="Main navigation">
-        <a href="#research">Research</a>
         <a href="#projects">Projects</a>
-        <a href="#background">Background</a>
         <a href="#publications">Publications</a>
+        <a href="#research">Research areas</a>
         <a href="#methods">Methods</a>
+        <a href="#background">Background</a>
       </nav>
       <a class="header-contact" href="#contact">Contact</a>
     </div>
@@ -33,17 +33,147 @@
 
   <main id="main" class="shell" tabindex="-1">
     <section id="top" class="hero" aria-labelledby="profile-name">
-      <div class="hero-image" aria-hidden="true"></div>
       <div class="hero-content">
-        <p class="eyebrow hero-eyebrow">Postdoctoral Visitor <span aria-hidden="true"></span> York University</p>
-        <h1 id="profile-name">Oleksandr<br><em>Galychyn</em></h1>
+        <p class="eyebrow hero-eyebrow">Postdoctoral Visitor · York University</p>
+        <h1 id="profile-name">Oleksandr<br>Galychyn</h1>
+        <p class="hero-field">Ecological economics and industrial ecology</p>
         <p class="hero-summary">Oleksandr Galychyn studies how economies use energy, land, water, and materials. At York University, his work focuses on Canada’s future energy needs and the land used to produce the goods and services Canadians consume.</p>
         <div class="hero-actions">
           <a class="button button-primary" href="#projects">Explore current projects</a>
           <a class="button" href="#publications">View publications</a>
         </div>
       </div>
-      <p class="hero-caption"><a href="https://commons.wikimedia.org/wiki/File:Toronto_Islands_2025-05-08.jpg">Toronto Islands and waterfront, photographed by JK Liu in 2025</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" aria-label="Creative Commons Attribution-ShareAlike 4.0 International photo licence">Photo licence</a> · Cropped for display</p>
+      <figure class="hero-photo">
+        <img src="assets/toronto-islands.jpg" width="1280" height="1280" alt="Aerial view of the Toronto Islands, harbour, and downtown Toronto">
+        <figcaption class="hero-caption"><a href="https://commons.wikimedia.org/wiki/File:Toronto_Islands_2025-05-08.jpg">Toronto Islands and waterfront, photographed by JK Liu in 2025</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" aria-label="Creative Commons Attribution-ShareAlike 4.0 International photo licence">Photo licence</a> · Cropped for display</figcaption>
+      </figure>
+    </section>
+
+    <section id="projects" class="section" aria-labelledby="projects-title" data-filter-area>
+      <div class="section-head">
+        <div><h2 id="projects-title">Current projects</h2></div>
+        <p>At York University, Galychyn works on LowGrow, an ecological macroeconomic model of Canada, and on Ecological Footprint and biocapacity accounts. His other research examines the circular economy.</p>
+      </div>
+      <div class="filter-bar" hidden>
+        <div class="filters" role="group" aria-label="Filter projects by topic">
+          <button type="button" aria-pressed="true" data-filter="all">All topics</button>
+          <button type="button" aria-pressed="false" data-filter="energy">Energy &amp; economy</button>
+          <button type="button" aria-pressed="false" data-filter="footprints">Land &amp; trade</button>
+          <button type="button" aria-pressed="false" data-filter="circular">Circular economy</button>
+        </div>
+        <p class="result-count" role="status" data-count data-singular="project" data-plural="projects"></p>
+      </div>
+      <div class="project-grid">
+        <article class="project-card is-featured" data-topics="energy">
+          <p class="tag">Energy &amp; economy</p>
+          <h3>LowGrow · Energy use</h3>
+          <p>The model tracks electricity and fuel use in transport, buildings, and industry. It distinguishes the energy that reaches users from the useful heat or motion they get from it.</p>
+          <p class="project-detail">Scenarios compare how electric vehicles and more efficient equipment could change energy use.</p>
+        </article>
+        <article class="project-card is-featured" data-topics="footprints">
+          <p class="tag">Land &amp; trade</p>
+          <h3>Ecological Footprint accounts for provinces and territories</h3>
+          <p>The 2019 accounts cover all 13 Canadian provinces and territories. They show the Ecological Footprint associated with household purchases, public spending, investment, changes in inventories, and exports.</p>
+        </article>
+        <article class="project-card" data-topics="energy">
+          <p class="tag">Energy &amp; economy</p>
+          <h3>LowGrow · Business investment</h3>
+          <p>The model tracks when businesses replace worn-out equipment, how much they spend on lower-emission alternatives, and how they pay for extra investment through earnings, borrowing, and equity.</p>
+          <p class="project-detail">These choices are tested to see how they change the buildings and equipment businesses have and how they affect the wider economy.</p>
+        </article>
+        <article class="project-card" data-topics="energy">
+          <p class="tag">Energy &amp; economy</p>
+          <h3>LowGrow · Public spending and jobs</h3>
+          <p>The model tests different ways of adjusting public spending as unemployment changes. The scenarios show how much spending each rule requires and how quickly employment responds.</p>
+        </article>
+        <article class="project-card" data-topics="footprints">
+          <p class="tag">Land &amp; trade</p>
+          <h3>Canada’s supply chains and trade</h3>
+          <p>The project updates tables that show how industries in Canada and abroad bought from one another from 2010 to 2021. Records of the physical quantities of goods traded across borders are also checked.</p>
+          <p class="project-detail">The accounts are used to connect resource use to the people and organisations that buy the goods and services.</p>
+        </article>
+        <article class="project-card" data-topics="footprints">
+          <p class="tag">Land &amp; trade</p>
+          <h3>Canada’s built-up land footprint</h3>
+          <p>The study estimates how much land buildings and roads occupy and assigns that land use to households and industries. It then traces industrial land use through supply chains.</p>
+          <p class="project-detail">Checks are being developed to see how closely the estimates match the land area shown on maps.</p>
+        </article>
+        <article class="project-card" data-topics="circular">
+          <p class="tag">Circular economy</p>
+          <h3>Stylized facts for the circular economy</h3>
+          <p>Galychyn co-authored this review of material use, recycling, and ways to keep products in use longer. The review summarises the evidence behind each finding.</p>
+          <a class="text-link" href="https://doi.org/10.2139/ssrn.7028698">Read the Social Science Research Network (SSRN) working paper</a>
+        </article>
+      </div>
+      <p class="empty" data-empty hidden>No projects match this topic.</p>
+    </section>
+
+    <section id="earlier-research" class="section" aria-labelledby="earlier-research-title">
+      <div class="section-head">
+        <h2 id="earlier-research-title">Earlier research</h2>
+        <p>Galychyn plans to finish this paper, which began during a previous postdoctoral appointment.</p>
+      </div>
+      <div class="project-grid">
+        <article class="project-card">
+          <p class="tag">Manuscript</p>
+          <h3>Electric bicycle batteries in Ireland</h3>
+          <p>The paper uses a model to estimate how many lithium-ion batteries enter use in Ireland, how long they are used, and when they can be collected. It also estimates how much lithium and other materials could be recovered through recycling at different collection rates.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="publications" class="section" aria-labelledby="publications-title" data-filter-area>
+      <div class="section-head">
+        <div><h2 id="publications-title">Selected publications</h2></div>
+        <p>This list includes papers on how cities use resources and a working paper that reviews evidence on circular economy practices.</p>
+      </div>
+      <div class="filter-bar publication-tools" hidden>
+        <div class="filters" role="group" aria-label="Filter publications by topic">
+          <button type="button" aria-pressed="true" data-filter="all">All topics</button>
+          <button type="button" aria-pressed="false" data-filter="footprints">Footprints</button>
+          <button type="button" aria-pressed="false" data-filter="urban">Urban systems</button>
+          <button type="button" aria-pressed="false" data-filter="circular">Circular economy</button>
+        </div>
+        <label class="search-label"><span class="visually-hidden">Search publications</span><input type="search" data-search placeholder="Search publications"></label>
+      </div>
+      <p class="result-count publication-count" role="status" data-count data-singular="publication" data-plural="publications" hidden></p>
+      <div class="publication-list">
+        <article class="publication" data-topics="circular">
+          <span class="pub-year">2026</span>
+          <div><p class="pub-source">SSRN · Working paper</p><h3>Stylized Facts for the Circular Economy – A Knowledge Synthesis</h3><p class="pub-authors">Stefan Pauliuk, Oleksandr Galychyn, and co-authors</p></div>
+          <a class="text-link" href="https://doi.org/10.2139/ssrn.7028698" aria-label="Read Stylized Facts for the Circular Economy on SSRN">Read paper</a>
+        </article>
+        <article class="publication" data-topics="footprints urban">
+          <span class="pub-year">2024</span>
+          <div><p class="pub-source">Cleaner Production Letters · Journal article</p><h3>An urban emergy footprint: Comparing supply- and use-extended input-output models for the case of Vienna, Austria</h3><p class="pub-authors">Oleksandr Galychyn, Brian D. Fath, Dominik Wiedenhofer, Elvira Buonocore, and Pier Paolo Franzese</p></div>
+          <a class="text-link" href="https://doi.org/10.1016/j.clpl.2024.100058" aria-label="Read An urban emergy footprint">Read paper</a>
+        </article>
+        <article class="publication" data-topics="footprints urban">
+          <span class="pub-year">2022</span>
+          <div><p class="pub-source">Cleaner Environmental Systems · Journal article</p><h3>A multi-criteria framework for assessing urban socio-ecological systems: The emergy nexus of the urban economy and environment</h3><p class="pub-authors">Oleksandr Galychyn, Brian D. Fath, Izhar Hussain Shah, Elvira Buonocore, and Pier Paolo Franzese</p></div>
+          <a class="text-link" href="https://doi.org/10.1016/j.cesys.2022.100080" aria-label="Read A multi-criteria framework for assessing urban socio-ecological systems">Read paper</a>
+        </article>
+        <article class="publication" data-topics="urban">
+          <span class="pub-year">2022</span>
+          <div><p class="pub-source">Cleaner Production Letters · Journal article</p><h3>Ecological network analysis of a metabolic urban system based on input–output tables: Model development and case study for the city of Vienna</h3><p class="pub-authors">Oleksandr Galychyn, Brian D. Fath, Elvira Buonocore, and Pier Paolo Franzese</p></div>
+          <a class="text-link" href="https://doi.org/10.1016/j.clpl.2022.100019" aria-label="Read Ecological network analysis of a metabolic urban system">Read paper</a>
+        </article>
+        <article class="publication" data-topics="urban">
+          <span class="pub-year">2020</span>
+          <div><p class="pub-source">Ecological Questions · Journal article</p><h3>Exploring the global scientific literature on urban metabolism</h3><p class="pub-authors">Oleksandr Galychyn, Elvira Buonocore, and Pier Paolo Franzese</p></div>
+          <a class="text-link" href="https://doi.org/10.12775/EQ.2020.031" aria-label="Read Exploring the global scientific literature on urban metabolism">Read paper</a>
+        </article>
+        <article class="publication" data-topics="urban">
+          <span class="pub-year">2017</span>
+          <div><p class="pub-source">Procedia Environmental Sciences · Conference paper</p><h3>Organic Urbanism: Human-oriented Design for Metropolises</h3><p class="pub-authors">Oleksandr Galychyn and Kevser Üstundağ</p></div>
+          <a class="text-link" href="https://doi.org/10.1016/j.proenv.2017.03.005" aria-label="Read Organic Urbanism">Read paper</a>
+        </article>
+      </div>
+      <div class="empty" data-empty hidden>
+        <p>No publications match the selected topic and search.</p>
+        <button type="button" class="button" data-reset>Clear filters</button>
+      </div>
+      <a class="text-link publication-profile" href="https://orcid.org/0000-0002-5875-672X">View Open Researcher and Contributor ID (ORCID) profile</a>
     </section>
 
     <section id="research" class="section" aria-labelledby="research-title">
@@ -82,76 +212,38 @@
       </div>
     </section>
 
-    <section id="projects" class="section" aria-labelledby="projects-title" data-filter-area>
-      <div class="section-head">
-        <div><h2 id="projects-title">Current projects</h2></div>
-        <p>At York University, Galychyn works on LowGrow, an ecological macroeconomic model of Canada, and on Ecological Footprint and biocapacity accounts. His other research examines the circular economy.</p>
+    <section id="methods" class="section methods-layout" aria-labelledby="methods-title">
+      <div class="methods-intro">
+        <h2 id="methods-title">Research methods</h2>
+        <p>The research combines economic records with physical measurements, such as tonnes of material, hectares of land, and electricity use.</p>
+        <p>Python and R are used to analyse data, Stella and Vensim to run simulations, and QGIS, a geographic information system, to make maps.</p>
       </div>
-      <div class="filter-bar" hidden>
-        <div class="filters" role="group" aria-label="Filter projects by topic">
-          <button type="button" aria-pressed="true" data-filter="all">All topics</button>
-          <button type="button" aria-pressed="false" data-filter="energy">Energy &amp; economy</button>
-          <button type="button" aria-pressed="false" data-filter="footprints">Land &amp; trade</button>
-          <button type="button" aria-pressed="false" data-filter="circular">Circular economy</button>
-        </div>
-        <p class="result-count" role="status" data-count data-singular="project" data-plural="projects"></p>
-      </div>
-      <div class="project-grid">
-        <article class="project-card" data-topics="energy">
-          <p class="tag">Energy &amp; economy</p>
-          <h3>LowGrow · Energy use</h3>
-          <p>The model tracks electricity and fuel use in transport, buildings, and industry. It distinguishes the energy that reaches users from the useful heat or motion they get from it.</p>
-          <p class="project-detail">Scenarios compare how electric vehicles and more efficient equipment could change energy use.</p>
-        </article>
-        <article class="project-card" data-topics="energy">
-          <p class="tag">Energy &amp; economy</p>
-          <h3>LowGrow · Business investment</h3>
-          <p>The model tracks when businesses replace worn-out equipment, how much they spend on lower-emission alternatives, and how they pay for extra investment through earnings, borrowing, and equity.</p>
-          <p class="project-detail">These choices are tested to see how they change the buildings and equipment businesses have and how they affect the wider economy.</p>
-        </article>
-        <article class="project-card" data-topics="energy">
-          <p class="tag">Energy &amp; economy</p>
-          <h3>LowGrow · Public spending and jobs</h3>
-          <p>The model tests different ways of adjusting public spending as unemployment changes. The scenarios show how much spending each rule requires and how quickly employment responds.</p>
-        </article>
-        <article class="project-card" data-topics="footprints">
-          <p class="tag">Land &amp; trade</p>
-          <h3>Ecological Footprint accounts for provinces and territories</h3>
-          <p>The 2019 accounts cover all 13 Canadian provinces and territories. They show the Ecological Footprint associated with household purchases, public spending, investment, changes in inventories, and exports.</p>
-        </article>
-        <article class="project-card" data-topics="footprints">
-          <p class="tag">Land &amp; trade</p>
-          <h3>Canada’s supply chains and trade</h3>
-          <p>The project updates tables that show how industries in Canada and abroad bought from one another from 2010 to 2021. Records of the physical quantities of goods traded across borders are also checked.</p>
-          <p class="project-detail">The accounts are used to connect resource use to the people and organisations that buy the goods and services.</p>
-        </article>
-        <article class="project-card" data-topics="footprints">
-          <p class="tag">Land &amp; trade</p>
-          <h3>Canada’s built-up land footprint</h3>
-          <p>The study estimates how much land buildings and roads occupy and assigns that land use to households and industries. It then traces industrial land use through supply chains.</p>
-          <p class="project-detail">Checks are being developed to see how closely the estimates match the land area shown on maps.</p>
-        </article>
-        <article class="project-card" data-topics="circular">
-          <p class="tag">Circular economy</p>
-          <h3>Stylized facts for the circular economy</h3>
-          <p>Galychyn co-authored this review of material use, recycling, and ways to keep products in use longer. The review summarises the evidence behind each finding.</p>
-          <a class="text-link" href="https://doi.org/10.2139/ssrn.7028698">Read the Social Science Research Network (SSRN) working paper</a>
-        </article>
-      </div>
-      <p class="empty" data-empty hidden>No projects match this topic.</p>
-    </section>
-
-    <section id="earlier-research" class="section" aria-labelledby="earlier-research-title">
-      <div class="section-head">
-        <h2 id="earlier-research-title">Earlier research</h2>
-        <p>Galychyn plans to finish this paper, which began during a previous postdoctoral appointment.</p>
-      </div>
-      <div class="project-grid">
-        <article class="project-card">
-          <p class="tag">Manuscript</p>
-          <h3>Electric bicycle batteries in Ireland</h3>
-          <p>The paper uses a model to estimate how many lithium-ion batteries enter use in Ireland, how long they are used, and when they can be collected. It also estimates how much lithium and other materials could be recovered through recycling at different collection rates.</p>
-        </article>
+      <div class="method-list">
+        <details open>
+          <summary>Simulating how the economy changes</summary>
+          <p>System dynamics models show how changes in investment, production, and technology can affect energy use, spending, and jobs over time.</p>
+        </details>
+        <details>
+          <summary>Following purchases through supply chains</summary>
+          <p>Records of what industries buy and sell are linked to measures such as the area of land they use. Multi-regional input–output analysis follows those purchases across regions to estimate where the land use occurs.</p>
+          <p>The Ecological Footprint measures demand on biologically productive land and water. Biocapacity measures how much biological material ecosystems can regenerate and how much waste, such as carbon dioxide, they can absorb. Both can be expressed in global hectares.</p>
+        </details>
+        <details>
+          <summary>Measuring a product’s environmental impacts</summary>
+          <p>Life cycle assessment estimates a product’s environmental impacts from raw material production through manufacture, use, and disposal. A hybrid life cycle assessment combines data on specific processes with tables that cover the wider economy.</p>
+        </details>
+        <details>
+          <summary>Tracking materials over time</summary>
+          <p>This method estimates how much material enters use each year, how much is still in products, and how much could be collected or recycled. The earlier e-bike battery study used this approach.</p>
+        </details>
+        <details>
+          <summary>Mapping land use and checking estimates</summary>
+          <p>Estimates based on infrastructure records and economic data are checked against maps and tested under different assumptions.</p>
+        </details>
+        <details>
+          <summary>Studying resource flows within cities</summary>
+          <p>Ecological network analysis shows how sectors in a city depend on one another. In the Vienna study, it was combined with emergy accounting, which expresses the environmental work that goes into different resources in a common unit.</p>
+        </details>
       </div>
     </section>
 
@@ -230,95 +322,6 @@
           </ul>
           <p class="background-note">Galychyn has also studied how Italian regions manage water shortages and assessed the life cycle impacts of Ukraine’s water sector.</p>
         </div>
-      </div>
-    </section>
-
-    <section id="publications" class="section" aria-labelledby="publications-title" data-filter-area>
-      <div class="section-head">
-        <div><h2 id="publications-title">Selected publications</h2></div>
-        <p>This list includes papers on how cities use resources and a working paper that reviews evidence on circular economy practices.</p>
-      </div>
-      <div class="filter-bar publication-tools" hidden>
-        <div class="filters" role="group" aria-label="Filter publications by topic">
-          <button type="button" aria-pressed="true" data-filter="all">All topics</button>
-          <button type="button" aria-pressed="false" data-filter="footprints">Footprints</button>
-          <button type="button" aria-pressed="false" data-filter="urban">Urban systems</button>
-          <button type="button" aria-pressed="false" data-filter="circular">Circular economy</button>
-        </div>
-        <label class="search-label"><span class="visually-hidden">Search publications</span><input type="search" data-search placeholder="Search publications"></label>
-      </div>
-      <p class="result-count publication-count" role="status" data-count data-singular="publication" data-plural="publications" hidden></p>
-      <div class="publication-list">
-        <article class="publication" data-topics="circular">
-          <span class="pub-year">2026</span>
-          <div><p class="pub-source">SSRN · Working paper</p><h3>Stylized Facts for the Circular Economy – A Knowledge Synthesis</h3><p class="pub-authors">Stefan Pauliuk, Oleksandr Galychyn, and co-authors</p></div>
-          <a class="text-link" href="https://doi.org/10.2139/ssrn.7028698" aria-label="Read Stylized Facts for the Circular Economy on SSRN">Read paper</a>
-        </article>
-        <article class="publication" data-topics="footprints urban">
-          <span class="pub-year">2024</span>
-          <div><p class="pub-source">Cleaner Production Letters · Journal article</p><h3>An urban emergy footprint: Comparing supply- and use-extended input-output models for the case of Vienna, Austria</h3><p class="pub-authors">Oleksandr Galychyn, Brian D. Fath, Dominik Wiedenhofer, Elvira Buonocore, and Pier Paolo Franzese</p></div>
-          <a class="text-link" href="https://doi.org/10.1016/j.clpl.2024.100058" aria-label="Read An urban emergy footprint">Read paper</a>
-        </article>
-        <article class="publication" data-topics="footprints urban">
-          <span class="pub-year">2022</span>
-          <div><p class="pub-source">Cleaner Environmental Systems · Journal article</p><h3>A multi-criteria framework for assessing urban socio-ecological systems: The emergy nexus of the urban economy and environment</h3><p class="pub-authors">Oleksandr Galychyn, Brian D. Fath, Izhar Hussain Shah, Elvira Buonocore, and Pier Paolo Franzese</p></div>
-          <a class="text-link" href="https://doi.org/10.1016/j.cesys.2022.100080" aria-label="Read A multi-criteria framework for assessing urban socio-ecological systems">Read paper</a>
-        </article>
-        <article class="publication" data-topics="urban">
-          <span class="pub-year">2022</span>
-          <div><p class="pub-source">Cleaner Production Letters · Journal article</p><h3>Ecological network analysis of a metabolic urban system based on input–output tables: Model development and case study for the city of Vienna</h3><p class="pub-authors">Oleksandr Galychyn, Brian D. Fath, Elvira Buonocore, and Pier Paolo Franzese</p></div>
-          <a class="text-link" href="https://doi.org/10.1016/j.clpl.2022.100019" aria-label="Read Ecological network analysis of a metabolic urban system">Read paper</a>
-        </article>
-        <article class="publication" data-topics="urban">
-          <span class="pub-year">2020</span>
-          <div><p class="pub-source">Ecological Questions · Journal article</p><h3>Exploring the global scientific literature on urban metabolism</h3><p class="pub-authors">Oleksandr Galychyn, Elvira Buonocore, and Pier Paolo Franzese</p></div>
-          <a class="text-link" href="https://doi.org/10.12775/EQ.2020.031" aria-label="Read Exploring the global scientific literature on urban metabolism">Read paper</a>
-        </article>
-        <article class="publication" data-topics="urban">
-          <span class="pub-year">2017</span>
-          <div><p class="pub-source">Procedia Environmental Sciences · Conference paper</p><h3>Organic Urbanism: Human-oriented Design for Metropolises</h3><p class="pub-authors">Oleksandr Galychyn and Kevser Üstundağ</p></div>
-          <a class="text-link" href="https://doi.org/10.1016/j.proenv.2017.03.005" aria-label="Read Organic Urbanism">Read paper</a>
-        </article>
-      </div>
-      <div class="empty" data-empty hidden>
-        <p>No publications match the selected topic and search.</p>
-        <button type="button" class="button" data-reset>Clear filters</button>
-      </div>
-      <a class="text-link publication-profile" href="https://orcid.org/0000-0002-5875-672X">View Open Researcher and Contributor ID (ORCID) profile</a>
-    </section>
-
-    <section id="methods" class="section methods-layout" aria-labelledby="methods-title">
-      <div class="methods-intro">
-        <h2 id="methods-title">Research methods</h2>
-        <p>The research combines economic records with physical measurements, such as tonnes of material, hectares of land, and electricity use.</p>
-        <p>Python and R are used to analyse data, Stella and Vensim to run simulations, and QGIS, a geographic information system, to make maps.</p>
-      </div>
-      <div class="method-list">
-        <details open>
-          <summary>Simulating how the economy changes</summary>
-          <p>System dynamics models show how changes in investment, production, and technology can affect energy use, spending, and jobs over time.</p>
-        </details>
-        <details>
-          <summary>Following purchases through supply chains</summary>
-          <p>Records of what industries buy and sell are linked to measures such as the area of land they use. Multi-regional input–output analysis follows those purchases across regions to estimate where the land use occurs.</p>
-          <p>The Ecological Footprint measures demand on biologically productive land and water. Biocapacity measures how much biological material ecosystems can regenerate and how much waste, such as carbon dioxide, they can absorb. Both can be expressed in global hectares.</p>
-        </details>
-        <details>
-          <summary>Measuring a product’s environmental impacts</summary>
-          <p>Life cycle assessment estimates a product’s environmental impacts from raw material production through manufacture, use, and disposal. A hybrid life cycle assessment combines data on specific processes with tables that cover the wider economy.</p>
-        </details>
-        <details>
-          <summary>Tracking materials over time</summary>
-          <p>This method estimates how much material enters use each year, how much is still in products, and how much could be collected or recycled. The earlier e-bike battery study used this approach.</p>
-        </details>
-        <details>
-          <summary>Mapping land use and checking estimates</summary>
-          <p>Estimates based on infrastructure records and economic data are checked against maps and tested under different assumptions.</p>
-        </details>
-        <details>
-          <summary>Studying resource flows within cities</summary>
-          <p>Ecological network analysis shows how sectors in a city depend on one another. In the Vienna study, it was combined with emergy accounting, which expresses the environmental work that goes into different resources in a common unit.</p>
-        </details>
       </div>
     </section>
 
