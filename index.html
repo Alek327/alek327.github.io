@@ -10,7 +10,7 @@
   <meta property="og:description" content="Research on energy use, land and trade, and the circular economy.">
   <title>Oleksandr Galychyn · Ecological Economics</title>
   <link rel="icon" href="assets/monogram.png">
-  <link rel="stylesheet" href="styles.css?v=20261211-design">
+  <link rel="stylesheet" href="styles.css?v=20261211-lowgrow">
   <script src="site.js" defer></script>
 </head>
 <body>
@@ -52,7 +52,7 @@
     <section id="projects" class="section" aria-labelledby="projects-title" data-filter-area>
       <div class="section-head">
         <div><h2 id="projects-title">Current projects</h2></div>
-        <p>At York University, Galychyn works on LowGrow, an ecological macroeconomic model of Canada, and on Ecological Footprint and biocapacity accounts. His other research examines the circular economy.</p>
+        <p>At York University, Galychyn works on economic modelling and on Ecological Footprint and biocapacity accounts. His other research examines the circular economy.</p>
       </div>
       <div class="filter-bar" hidden>
         <div class="filters" role="group" aria-label="Filter projects by topic">
@@ -64,27 +64,31 @@
         <p class="result-count" role="status" data-count data-singular="project" data-plural="projects"></p>
       </div>
       <div class="project-grid">
-        <article class="project-card is-featured" data-topics="energy">
+        <article id="lowgrow" class="project-card is-featured lowgrow-project" data-topics="energy" aria-labelledby="lowgrow-title">
           <p class="tag">Energy &amp; economy</p>
-          <h3>LowGrow · Energy use</h3>
-          <p>The model tracks electricity and fuel use in transport, buildings, and industry. It distinguishes the energy that reaches users from the useful heat or motion they get from it.</p>
-          <p class="project-detail">Scenarios compare how electric vehicles and more efficient equipment could change energy use.</p>
+          <h3 id="lowgrow-title">LowGrow</h3>
+          <p>Named for its focus on low-growth scenarios, LowGrow is an ecological macroeconomic model of Canada.</p>
+          <div class="lowgrow-components">
+            <div>
+              <h4>Energy use</h4>
+              <p>The model tracks electricity and fuel use in transport, buildings, and industry. It distinguishes the energy that reaches users from the useful heat or motion they get from it.</p>
+              <p class="project-detail">Scenarios compare how electric vehicles and more efficient equipment could change energy use.</p>
+            </div>
+            <div>
+              <h4>Business investment</h4>
+              <p>The model tracks when businesses replace worn-out equipment, how much they spend on lower-emission alternatives, and how they pay for extra investment through earnings, borrowing, and equity.</p>
+              <p class="project-detail">These choices are tested to see how they change the buildings and equipment businesses have and how they affect the wider economy.</p>
+            </div>
+            <div>
+              <h4>Public spending and jobs</h4>
+              <p>The model tests different ways of adjusting public spending as unemployment changes. The scenarios show how much spending each rule requires and how quickly employment responds.</p>
+            </div>
+          </div>
         </article>
         <article class="project-card is-featured" data-topics="footprints">
           <p class="tag">Land &amp; trade</p>
           <h3>Ecological Footprint accounts for provinces and territories</h3>
           <p>The 2019 accounts cover all 13 Canadian provinces and territories. They show the Ecological Footprint associated with household purchases, public spending, investment, changes in inventories, and exports.</p>
-        </article>
-        <article class="project-card" data-topics="energy">
-          <p class="tag">Energy &amp; economy</p>
-          <h3>LowGrow · Business investment</h3>
-          <p>The model tracks when businesses replace worn-out equipment, how much they spend on lower-emission alternatives, and how they pay for extra investment through earnings, borrowing, and equity.</p>
-          <p class="project-detail">These choices are tested to see how they change the buildings and equipment businesses have and how they affect the wider economy.</p>
-        </article>
-        <article class="project-card" data-topics="energy">
-          <p class="tag">Energy &amp; economy</p>
-          <h3>LowGrow · Public spending and jobs</h3>
-          <p>The model tests different ways of adjusting public spending as unemployment changes. The scenarios show how much spending each rule requires and how quickly employment responds.</p>
         </article>
         <article class="project-card" data-topics="footprints">
           <p class="tag">Land &amp; trade</p>
