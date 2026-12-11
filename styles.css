@@ -212,15 +212,15 @@ p { overflow-wrap: anywhere; }
   background: var(--white);
 }
 .project-card.is-featured { background: var(--soft); border-top-color: var(--accent); }
-.lowgrow-project { grid-column: 1 / -1; }
-.lowgrow-components {
+.project-card.is-full-width { grid-column: 1 / -1; }
+.project-components {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1rem 1.35rem;
   margin-top: 1rem;
 }
-.lowgrow-components > div { padding-top: .8rem; border-top: 1px solid var(--line); }
-.lowgrow-components h4 { margin-bottom: .4rem; }
+.project-components > div { padding-top: .8rem; border-top: 1px solid var(--line); }
+.project-components h4 { margin-bottom: .4rem; }
 .project-card h3 { margin: .4rem 0 .63rem; font-size: 1.29rem; }
 .project-card p:not(.tag), .area-card p { color: var(--muted); }
 .project-detail, .project-card .text-link { margin-top: .6rem; }
@@ -299,7 +299,7 @@ p { overflow-wrap: anywhere; }
   .primary-nav { order: 3; flex: 1 0 100%; gap: 0 1.25rem; }
 }
 @media (max-width: 47rem) {
-  .lowgrow-components { grid-template-columns: minmax(0, 1fr); }
+  .project-components { grid-template-columns: minmax(0, 1fr); }
   .shell { width: calc(100% - 2rem); }
   .hero, .section-head, .methods-layout, .background-layout, .contact {
     grid-template-columns: minmax(0, 1fr);
