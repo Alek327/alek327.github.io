@@ -292,6 +292,23 @@ p { overflow-wrap: anywhere; }
 .contact p { margin-top: .75rem; }
 .site-footer { border-top: 1px solid var(--line); color: var(--muted); }
 .footer-inner { display: flex; justify-content: space-between; gap: 1rem; padding-block: 1.1rem; font-size: .9rem; }
+.footer-inner > a { flex-shrink: 0; }
+.copy-status {
+  position: fixed;
+  inset: auto 1rem 1rem;
+  z-index: 4;
+  width: fit-content;
+  max-width: calc(100% - 2rem);
+  margin-inline: auto;
+  pointer-events: none;
+}
+.copy-status:not(:empty) {
+  padding: .65rem .9rem;
+  border-radius: .25rem;
+  background: var(--accent-deep);
+  color: var(--white);
+  font-size: .9rem;
+}
 
 @media (max-width: 66rem) {
   .header-inner { flex-wrap: wrap; }
@@ -318,7 +335,7 @@ p { overflow-wrap: anywhere; }
   .career-list li { grid-template-columns: minmax(0, 1fr); }
 }
 @media print {
-  .site-header, .hero-actions, .filter-bar, .contact-links, .site-footer { display: none; }
+  .site-header, .hero-actions, .filter-bar, .contact-links, .footer-inner > a, .copy-status { display: none; }
   body { background: white; }
   .section { padding-block: 1.4rem; }
   h2, h3, h4 { break-after: avoid; }
