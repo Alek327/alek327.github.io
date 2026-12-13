@@ -7,10 +7,12 @@ for (const section of document.querySelectorAll('[data-filter-area]')) {
   const buttons = [...section.querySelectorAll('[data-filter]')];
   const items = [...section.querySelectorAll('[data-topics]')];
   const search = section.querySelector('[data-search]');
+  const kind = section.querySelector('[data-kind-filter]');
   const entries = items.map(item => ({
     item,
     topics: item.dataset.topics.split(' '),
-    text: search ? searchWords([...item.querySelectorAll('.pub-year, .pub-source, h3, .pub-authors')]
+    kinds: item.dataset.kind?.split(' ') ?? [],
+    text: search ? searchWords([...item.querySelectorAll('.pub-year, .pub-source, h3, .pub-authors, .pub-links a')]
       .map(field => field.textContent).join(' ')) : [],
   }));
   const count = section.querySelector('[data-count]');
@@ -20,10 +22,11 @@ for (const section of document.querySelectorAll('[data-filter-area]')) {
   function updateResults() {
     const words = searchWords(search?.value ?? '');
     let visibleCount = 0;
-    for (const { item, topics, text } of entries) {
+    for (const { item, topics, kinds, text } of entries) {
       const matchesTopic = activeTopic === 'all' || topics.includes(activeTopic);
       const matchesSearch = words.every(word => text.some(term => term.includes(word)));
-      item.hidden = !(matchesTopic && matchesSearch);
+      const matchesKind = !kind || kind.value === 'all' || kinds.includes(kind.value);
+      item.hidden = !(matchesTopic && matchesSearch && matchesKind);
       if (!item.hidden) visibleCount += 1;
     }
     const noun = visibleCount === 1 ? count.dataset.singular : count.dataset.plural;
@@ -44,8 +47,10 @@ for (const section of document.querySelectorAll('[data-filter-area]')) {
   }
 
   search?.addEventListener('input', updateResults);
+  kind?.addEventListener('change', updateResults);
   section.querySelector('[data-reset]')?.addEventListener('click', () => {
     search.value = '';
+    if (kind) kind.value = 'all';
     search.focus();
     selectTopic('all');
   });
