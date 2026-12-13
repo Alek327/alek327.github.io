@@ -1,0 +1,6 @@
+# Crawler preferences for the public research site
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Google-Extended
+User-agent: CCBot
+Disallow: /
