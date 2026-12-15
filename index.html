@@ -269,7 +269,7 @@
     <section id="scales" class="section atlas-explorer" aria-labelledby="scales-title">
       <div class="section-head">
         <h2 id="scales-title">Research atlas</h2>
-        <p>Choose a topic and select a point on the map to see how places, people, and industries are connected.</p>
+        <p>Choose a topic, then select a point in the diagram to trace land use, energy demand, or supply chains.</p>
       </div>
       <noscript>
         <p>Read about <a href="#ecological-footprint">Canada’s built-up land</a>, <a href="#lowgrow">road transport energy in Canada</a>, or <a href="https://doi.org/10.1016/j.clpl.2022.100019">Vienna’s industry networks</a>.</p>
@@ -277,7 +277,7 @@
       <div class="atlas-interactive" data-topic="land" hidden>
         <div class="atlas-topics" role="group" aria-label="Choose a research question">
           <button type="button" data-atlas-topic="land" aria-pressed="true">Built-up land</button>
-          <button type="button" data-atlas-topic="energy" aria-pressed="false">Transport energy</button>
+          <button type="button" data-atlas-topic="energy" aria-pressed="false">Road transport energy</button>
           <button type="button" data-atlas-topic="vienna" aria-pressed="false">Vienna’s industries</button>
         </div>
         <div class="atlas-shell">
@@ -299,7 +299,7 @@
                   <button type="button" data-atlas-node="3" aria-pressed="false" aria-controls="atlas-detail"><small></small><strong></strong></button>
                 </div>
               </div>
-              <figcaption>Illustrative network. Arrows show the direction in which each connection can be traced.</figcaption>
+              <figcaption>Arrows show which way each connection is traced.</figcaption>
             </figure>
             <div class="atlas-reading" id="atlas-detail" data-nosnippet>
               <div class="atlas-response" aria-live="polite" aria-atomic="true">
@@ -834,8 +834,8 @@
 {
   const atlasCases = {
     land: {
-      question: 'How is land use linked to what people buy?',
-      directions: ['Start with the land', 'Start with purchases'],
+      question: 'How is built-up land use linked to consumption?',
+      directions: ['Start with land use', 'Start with final demand'],
       source: 'Ecological Footprint · Research in progress',
       link: ['Read about Canada’s built-up land', '#ecological-footprint'],
       evidence: [
@@ -845,32 +845,32 @@
       ],
       reference: ['Read Global Footprint Network’s accounting definitions', 'https://footprintnetwork.org/our-work/ecological-footprint/'],
       nodes: [
-        ['Land', 'Buildings and roads', 'Where is land occupied?', 'Land is occupied by homes, workplaces, and roads. The area they cover is estimated and assigned to the households and industries that use it.'],
-        ['Direct use', 'Households', 'What land is used by households?', 'Land is used directly where homes are built. Households are also linked to land used by the businesses that supply what they buy.'],
-        ['Business use', 'Industries', 'What land is used by industries?', 'Land is occupied by factories and other workplaces. Part of a factory’s land use can be linked to purchases of goods made with its products.'],
-        ['Consumption', 'Goods and services', 'Whose purchases are linked to land use?', 'Land used at several stages of production can be linked to a final purchase. For example, the land used to make construction materials can be connected to demand for buildings.'],
+        ['Land', 'Buildings and roads', 'Land occupied by buildings and roads', 'The analysis estimates how much land buildings and roads occupy, then attributes it to households and industries.'],
+        ['Direct use', 'Households', 'Direct household land use', 'The land occupied by homes is direct household land use. Household purchases are also linked to land used by suppliers.'],
+        ['Business use', 'Industries', 'Land occupied by industries', 'Factories and other workplaces occupy land directly. The land used to make a product can be traced through the supply chain to its final buyer.'],
+        ['Consumption', 'Goods and services', 'Land use attributed to final demand', 'Final demand includes household purchases, government spending, and investment. For example, the land occupied by producers of construction materials can be attributed to investment in buildings.'],
       ],
     },
     energy: {
-      question: 'What has to be counted when cars switch to electricity?',
-      directions: ['Start with road travel', 'Start with energy supply'],
+      question: 'How does road electrification change energy use?',
+      directions: ['Start with vehicles', 'Start with energy supply'],
       source: 'LowGrow · Scenario modelling',
       link: ['Read about the LowGrow project', '#lowgrow'],
       evidence: [
-        ['Scenario comparison', 'Canadian scenarios with different assumptions about road electrification are compared. Fuel and electricity use by vehicles and losses during energy conversion are tracked.'],
+        ['Scenario comparison', 'The comparison varies assumptions about road electrification in Canada. Final energy use by vehicles is tracked separately from conversion losses in the energy supply system.'],
         ['Model', 'Road transport is analysed within LowGrow, a model of the Canadian economy. The original model structure was published by Tim Jackson and Peter Victor.'],
         ['Interpretation', 'Scenario results depend on assumptions about the pace of electrification, vehicle efficiency, and how electricity is generated.'],
       ],
       reference: ['Read the original LowGrow model paper', 'https://doi.org/10.1016/j.ecolecon.2020.106787'],
       nodes: [
-        ['Transport', 'Road travel', 'What is used to make a trip?', 'Fuel or electricity is used by vehicles. When a trip is made in an electric vehicle, electricity is counted at the vehicle.'],
-        ['Fuel', 'Petrol and diesel', 'How is road fuel use counted?', 'Petrol and diesel are counted where they are used. In LowGrow, scenarios with different levels of road electrification can be compared.'],
-        ['Electricity', 'Charging and generation', 'Where is electricity generated?', 'Electricity used for charging is supplied through the power system. Some energy can be lost when fuels are converted into electricity.'],
-        ['Canada', 'Energy supply', 'How is the wider energy system examined?', 'In the model, road travel is connected to the supply of fuels and electricity. The effect of different assumptions can be examined across the energy system.'],
+        ['Final energy use', 'Road vehicles', 'Fuel and electricity use by road vehicles', 'Final energy is measured at the point of use. For road transport, it includes fuel delivered to vehicles and electricity supplied for charging.'],
+        ['Fuels', 'Gasoline and diesel', 'Direct fuel use in road transport', 'Gasoline and diesel are counted where vehicles consume them. LowGrow compares how this fuel demand changes under different road electrification scenarios.'],
+        ['Electricity', 'Charging and generation', 'Electricity demand and power generation', 'Electricity demand from vehicle charging is linked to power generation. If fuels are used to generate that electricity, the associated conversion losses are counted in the energy supply system.'],
+        ['Canada', 'Energy supply', 'Energy supply in the LowGrow model', 'LowGrow links road transport demand to Canada’s fuel and electricity supply. Scenario comparisons show how assumptions about electrification affect both fuel use and electricity demand.'],
       ],
     },
     vienna: {
-      question: 'How are industries connected in Vienna’s economy?',
+      question: 'How do industries in Vienna depend on one another for resources?',
       directions: ['Start with one industry', 'Start with the city'],
       source: 'Vienna · Published study',
       connections: [[0, 1], [1, 2], [1, 3], [2, 3]],
@@ -882,10 +882,10 @@
       ],
       reference: ['Read the related Vienna footprint comparison', 'https://doi.org/10.1016/j.clpl.2024.100058'],
       nodes: [
-        ['Within an industry', 'A local industry', 'What is used directly?', 'Energy and materials used by an industry itself are counted as direct use. Electricity used to run equipment is one example.'],
-        ['One link', 'Direct suppliers', 'What is bought from other industries?', 'Goods and services are purchased from suppliers. These transactions were used to represent direct connections between industries.'],
-        ['Several links', 'Earlier suppliers', 'What is used further back?', 'Goods and services are also bought by suppliers from other producers. These connections were examined to see how industries depend on one another indirectly.'],
-        ['Across the city', 'Vienna’s economy', 'What can be seen across the network?', 'Direct and indirect connections were examined together in the Vienna study. This made it possible to study how industries depended on one another across the city’s economy.'],
+        ['Within an industry', 'A local industry', 'Direct resource use by an industry', 'Direct resource use includes energy and materials consumed by the industry itself, such as electricity used to run its equipment.'],
+        ['One link', 'Direct suppliers', 'Purchases from direct suppliers', 'The Vienna study used transactions between industries to identify direct links, such as the goods and services an industry buys from its suppliers.'],
+        ['Several links', 'Upstream suppliers', 'Indirect use through supply chains', 'Direct suppliers buy inputs from other producers. Tracing those purchases shows how an industry depends on resources used further up its supply chain.'],
+        ['Across the city', 'Vienna’s economy', 'Resource dependencies across Vienna', 'The Vienna study combined direct and indirect links to assess how strongly industries depended on one another for resources across the city.'],
       ],
     },
   };
