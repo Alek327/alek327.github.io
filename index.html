@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f8faf7">
+  <meta name="theme-color" content="#faf8f3">
   <meta name="description" content="Oleksandr Galychyn’s research at York University and beyond, including work on energy, land, trade, water, transport, and the circular economy.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Oleksandr Galychyn · Ecological Economics">
@@ -38,108 +38,74 @@
     }
   </style>
   <style>
-.atlas-explorer {
-  padding-block: clamp(1.45rem, 3.7vw, 3.3rem) clamp(2.2rem, 4.8vw, 4.1rem);
-  border-top: 0;
-}
-.atlas-explorer .section-head {
-  grid-template-columns: minmax(0, .72fr) minmax(0, 1.28fr);
-  align-items: end;
-  margin-bottom: 1.15rem;
-}
-.atlas-explorer h2 { font-size: clamp(2.65rem, 5vw, 4.15rem); letter-spacing: -.06em; }
-.atlas-explorer .section-head > p { max-width: 47ch; }
+/* Interactive figures */
 .atlas-interactive {
-  --atlas-highlight: #f0cb89;
-  --atlas-accent-dark: #77602d;
+  --atlas-highlight: #735221;
+  --atlas-accent-dark: #62461d;
+  --atlas-tint: #f1e8d5;
 }
 .atlas-interactive[data-topic="energy"] {
-  --atlas-highlight: #a8e4ce;
-  --atlas-accent-dark: #265b4c;
+  --atlas-highlight: #2d5a4e;
+  --atlas-accent-dark: #25483f;
+  --atlas-tint: #e3ece4;
 }
 .atlas-interactive[data-topic="vienna"] {
-  --atlas-highlight: #d6cef5;
-  --atlas-accent-dark: #594771;
+  --atlas-highlight: #3b527b;
+  --atlas-accent-dark: #34496c;
+  --atlas-tint: #e4eaf3;
 }
 .atlas-topics {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: .45rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 .95rem;
   margin-bottom: .55rem;
 }
 .atlas-topics button {
-  min-height: 3.1rem;
-  padding: .55rem .72rem;
-  border: 1px solid var(--line);
-  border-radius: .3rem;
-  background: var(--white);
-  color: var(--accent-deep);
-  font-size: .94rem;
-  font-weight: 720;
-  line-height: 1.24;
-}
-.atlas-topics button:hover { border-color: var(--accent); background: var(--soft); }
-.atlas-topics button[aria-pressed="true"] {
-  color: #f7f9f7;
-  background: var(--accent-deep);
-  border-color: var(--accent-deep);
-  box-shadow: inset 0 -.2rem var(--atlas-highlight);
+  min-height: 2.75rem;
+  font-size: .92rem;
+  text-align: start;
 }
 .atlas-shell {
-  overflow: hidden;
-  background: #fff;
-  border: 1px solid var(--line);
-  border-radius: .45rem;
+  background: var(--white);
+  border-block: 1px solid var(--line);
 }
 .atlas-toolbar {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  gap: .75rem 1.4rem;
+  gap: .4rem 1.15rem;
   align-items: center;
-  padding: .9rem 1.05rem;
+  padding: .72rem .85rem;
   border-bottom: 1px solid var(--line);
-  background: #f2f3eb;
 }
-.atlas-question { font: 700 1.04rem/1.25 system-ui, sans-serif; }
-.atlas-directions { display: flex; gap: .3rem; }
+.atlas-question { font: 650 1.08rem/1.3 system-ui, sans-serif; }
+.atlas-directions { display: flex; flex-wrap: wrap; gap: .3rem; }
 .atlas-directions button {
   min-height: 2.75rem;
-  padding: .45rem .62rem;
-  border: 1px solid #aab9ba;
-  border-radius: .25rem;
-  background: #fff;
+  padding: .4rem .6rem;
+  border: 1px solid #989486;
+  background: transparent;
   color: var(--ink);
-  font-size: .86rem;
-  font-weight: 650;
-  line-height: 1.2;
+  font-size: .87rem;
+  font-weight: 600;
+  line-height: 1.25;
 }
-.atlas-directions button:hover { border-color: var(--accent); }
+.atlas-directions button:hover { border-color: var(--atlas-accent-dark); }
 .atlas-directions button[aria-pressed="true"] {
-  background: var(--atlas-highlight);
-  border-color: var(--atlas-accent-dark);
-  color: #172d34;
+  background: var(--atlas-tint);
+  border-color: var(--atlas-highlight);
+  color: var(--atlas-accent-dark);
 }
 .atlas-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.16fr) minmax(0, .84fr);
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, .82fr);
 }
 .atlas-figure {
   display: grid;
   grid-template-rows: minmax(0, 1fr) auto;
   min-width: 0;
-  margin: 0;
-  align-self: stretch;
-  background: #122d39;
-  color: #e2eced;
+  background: #f3f0e8;
 }
-.atlas-map {
-  position: relative;
-  min-height: clamp(16.5rem, 26vw, 21rem);
-  background:
-    radial-gradient(ellipse at 50% 48%, #32616a69, transparent 72%),
-    radial-gradient(circle, #d3eee862 1px, transparent 1.25px) center/25px 25px,
-    #122d39;
-}
+.atlas-map { position: relative; min-height: clamp(16rem, 26vw, 20rem); }
 .atlas-lines, .atlas-nodes { position: absolute; inset: 0; width: 100%; height: 100%; }
 .atlas-lines { pointer-events: none; }
 .atlas-nodes button {
@@ -147,70 +113,65 @@
   left: var(--x);
   top: var(--y);
   transform: translate(-50%, -50%);
-  min-height: 3.85rem;
+  min-height: 3.75rem;
   width: min(26%, 10.25rem);
-  padding: .48rem .45rem;
-  border: 1px solid #96b7b9;
-  border-radius: .2rem;
-  color: #f7faf6;
-  background: #1b3c48;
+  padding: .45rem;
+  border: 1px solid #928d81;
+  color: var(--ink);
+  background: var(--white);
   text-align: center;
-  line-height: 1.18;
+  line-height: 1.2;
 }
 .atlas-nodes button:nth-child(1) { --x: 17%; --y: 50%; }
 .atlas-nodes button:nth-child(2) { --x: 50%; --y: 22%; }
 .atlas-nodes button:nth-child(3) { --x: 50%; --y: 78%; }
 .atlas-nodes button:nth-child(4) { --x: 83%; --y: 50%; }
 .atlas-nodes button.is-start { border-color: var(--atlas-highlight); }
-.atlas-nodes button:hover { background: #285462; }
-.atlas-nodes button:focus-visible { outline-color: #ffe2a2; }
+.atlas-nodes button:hover { background: var(--atlas-tint); }
 .atlas-nodes button small {
   display: block;
-  margin-bottom: .24rem;
-  color: #d4e8e3;
-  font-size: .77rem;
+  margin-bottom: .18rem;
+  color: var(--muted);
+  font-size: .75rem;
 }
-.atlas-nodes button strong { display: block; font-size: .97rem; }
+.atlas-nodes button strong { display: block; font-size: .91rem; }
 .atlas-nodes button[aria-pressed="true"] {
-  color: #162d34;
-  background: var(--atlas-highlight);
+  color: var(--atlas-accent-dark);
+  background: var(--atlas-tint);
   border-color: var(--atlas-highlight);
-  box-shadow: 0 0 0 .25rem #e3edc325;
+  box-shadow: inset 0 0 0 1px var(--atlas-highlight);
 }
-.atlas-nodes button[aria-pressed="true"] small { color: #324247; }
 .atlas-figure figcaption {
-  padding: .72rem .9rem;
-  border-top: 1px solid #486470;
-  color: #d2e2e4;
-  font-size: .85rem;
+  padding: .55rem .85rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: .84rem;
   line-height: 1.4;
 }
-.atlas-reading { align-self: center; min-width: 0; padding: clamp(1.1rem, 2.6vw, 2.1rem); }
-.atlas-source { color: var(--atlas-accent-dark); font-size: .9rem; font-weight: 740; }
+.atlas-reading { align-self: start; min-width: 0; padding: clamp(1rem, 2.6vw, 1.55rem); }
+.atlas-source { color: var(--atlas-accent-dark); font-size: .85rem; font-weight: 650; }
 .atlas-reading h4 {
-  margin: .48rem 0 .6rem;
-  color: var(--ink);
-  font: 400 clamp(1.75rem, 3vw, 2.38rem)/1.05 var(--serif);
-  letter-spacing: -.035em;
+  margin: .3rem 0 .5rem;
+  font: 400 clamp(1.45rem, 2.6vw, 1.85rem)/1.13 var(--serif);
+  letter-spacing: -.025em;
 }
 .atlas-description, .atlas-evidence dd, .atlas-inspiration { color: var(--muted); }
-.atlas-method { margin-top: .9rem; padding: .52rem 0; border-block: 1px solid var(--line); }
-.atlas-method summary { min-height: 2rem; cursor: pointer; font-weight: 700; color: var(--accent-deep); }
+.atlas-method { margin-top: .9rem; border-block: 1px solid var(--line); }
+.atlas-method summary { padding-block: .48rem; cursor: pointer; font-weight: 650; color: var(--accent-deep); }
 .atlas-evidence { margin: .2rem 0 .55rem; }
 .atlas-evidence > div { padding-block: .42rem; }
 .atlas-evidence > div + div { border-top: 1px solid var(--line); }
-.atlas-evidence dt { color: var(--ink); font-weight: 750; }
+.atlas-evidence dt { font-weight: 700; }
 .atlas-evidence dd { margin: .18rem 0 0; }
-.atlas-reference { display: inline-block; margin-bottom: .28rem; }
+.atlas-reference { display: inline-block; margin-bottom: .55rem; }
 .atlas-study { display: inline-block; margin-top: .7rem; }
-.atlas-inspiration { margin-top: .85rem; max-width: 100ch; font-size: .9rem; }
+.atlas-inspiration { margin-top: .75rem; max-width: 75ch; font-size: .86rem; }
 
 @media (max-width: 56rem) {
   .atlas-toolbar { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 47rem) {
-  .atlas-explorer .section-head, .atlas-grid { grid-template-columns: minmax(0, 1fr); }
-  .atlas-directions button { flex: 1; }
+  .atlas-grid { grid-template-columns: minmax(0, 1fr); }
   .atlas-map { min-height: clamp(14rem, 56vw, 18rem); }
   .atlas-nodes button { width: min(44%, 11rem); }
   .atlas-nodes button:nth-child(1) { --x: 25%; --y: 25%; }
@@ -218,14 +179,150 @@
   .atlas-nodes button:nth-child(3) { --x: 25%; --y: 75%; }
   .atlas-nodes button:nth-child(4) { --x: 75%; --y: 75%; }
 }
-@media (max-width: 29rem) {
-  .atlas-topics button { font-size: .85rem; padding-inline: .3rem; }
-  .atlas-nodes button strong { font-size: .87rem; }
-  .atlas-toolbar { padding: .75rem; }
-}
 @media print {
   .atlas-topics, .atlas-figure, .atlas-directions { display: none; }
   .atlas-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Academic homepage and bibliography */
+:root {
+  --ink: #232a2b;
+  --muted: #4f5554;
+  --accent: #284c61;
+  --accent-deep: #234253;
+  --paper: #faf8f3;
+  --line: #d6cfc1;
+  --soft: #efebe2;
+  --white: #fffdf8;
+}
+
+.shell { width: min(66rem, calc(100% - 3rem)); }
+.site-header { background: none; border-bottom: 0; }
+.header-inner { min-height: auto; padding-block: .55rem; border-bottom: 1px solid var(--line); }
+.primary-nav { flex: 1 1 auto; order: 0; gap: 0 clamp(.9rem, 2.6vw, 1.85rem); }
+.primary-nav a { color: var(--ink); font-weight: 550; }
+
+.hero {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 19rem);
+  align-items: start;
+  gap: clamp(1.65rem, 5vw, 4rem);
+  padding-block: clamp(2.4rem, 5vw, 4.2rem);
+}
+.hero-content { padding-block: .1rem; }
+.hero h1 {
+  margin: 0;
+  font: 400 clamp(2.35rem, 5vw, 4.1rem)/1.04 var(--serif);
+  letter-spacing: -.05em;
+}
+.hero-field { margin-top: .95rem; font-size: clamp(1rem, 2vw, 1.2rem); font-weight: 650; }
+.hero-eyebrow { color: var(--muted); margin-top: .2rem; font-size: .95rem; font-weight: 400; letter-spacing: 0; }
+.hero-summary { margin-top: 1.12rem; max-width: 58ch; }
+.hero-photo {
+  align-self: start;
+  max-width: 24rem;
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+.hero-photo img { aspect-ratio: 1.48; height: auto; object-position: center 47%; }
+.hero-caption { padding: .6rem 0 0; background: none; color: var(--muted); }
+.hero-caption a { color: var(--accent); }
+.hero-photo a:focus-visible { outline-color: var(--accent); }
+
+.section { padding-block: clamp(2rem, 5vw, 3.45rem); }
+.section-head, .atlas-explorer .section-head {
+  display: block;
+  margin-bottom: 1.1rem;
+}
+.section h2, .atlas-explorer h2 {
+  font: 400 clamp(1.95rem, 3.8vw, 2.8rem)/1.13 var(--serif);
+  letter-spacing: -.035em;
+}
+.section-head p { margin-top: .5rem; max-width: 69ch; }
+.section h3 { font-weight: 650; }
+.project-grid { display: block; }
+.project-card, .project-card.is-featured {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.3fr);
+  gap: .5rem 2.3rem;
+  padding: 1.35rem 0;
+  background: none;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+}
+.project-heading h3, .area-card h3, .publication h3 {
+  font: 400 1.32rem/1.23 var(--serif);
+  letter-spacing: -.012em;
+}
+.project-heading h3 { margin: .22rem 0 0; font-size: 1.52rem; }
+.project-heading .tag { font-weight: 550; }
+.project-body { min-width: 0; }
+.project-components {
+  display: block;
+  margin-top: .85rem;
+}
+.project-components:first-child { margin-top: 0; }
+.project-components > div { padding: 0; border: 0; }
+.project-components > div + div { margin-top: .75rem; }
+.project-components h4 { margin-bottom: .08rem; }
+.project-card .text-link { margin-top: .42rem; }
+
+.filters { gap: 0 .85rem; }
+.filters button, .atlas-topics button {
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  padding-inline: .3rem;
+  background: none;
+  color: var(--muted);
+  box-shadow: none;
+  font-weight: 550;
+}
+.filters button:hover, .atlas-topics button:hover { color: var(--accent-deep); border-color: var(--line); background: none; }
+.filters button[aria-pressed="true"], .atlas-topics button[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: none;
+  color: var(--accent-deep);
+  box-shadow: none;
+  font-weight: 700;
+}
+
+.publication-tools { gap: .55rem; margin-bottom: .55rem; }
+.publication-tools > .filters { width: 100%; }
+.publication-search { max-width: 38rem; }
+.publication-search input, .publication-search select {
+  border-color: #9a9588;
+  border-radius: 0;
+}
+.publication { grid-template-columns: 3rem minmax(0, 1fr) minmax(8rem, 12rem); }
+.publication h3 { margin-block: .2rem .32rem; }
+.publication .text-link { justify-self: start; }
+.publication .text-link, .pub-links { font-size: .9rem; }
+.pub-year { font-weight: 600; }
+.method-list details { background: none; }
+.method-list details[open] { background: var(--soft); }
+.contact { border-inline: 0; border-bottom: 0; background: none; padding-inline: 0; margin-bottom: 0; }
+.contact-links .button { min-height: 2.75rem; padding-inline: 0; border: 0; background: none; text-decoration: underline; }
+.contact-links { column-gap: 1.25rem; }
+
+@media (max-width: 47rem) {
+  .shell { width: calc(100% - 2rem); }
+  .hero, .project-card, .project-card.is-featured { grid-template-columns: minmax(0, 1fr); }
+  .hero { padding-block: 2.35rem 2rem; }
+  .project-heading h3 { margin-top: .1rem; }
+  .publication { grid-template-columns: 3rem minmax(0, 1fr); }
+  .publication > .text-link, .publication > .pub-links { grid-column: 2; }
+}
+@media (max-width: 34rem) {
+  .primary-nav { gap: 0 .9rem; }
+  .publication { grid-template-columns: minmax(0, 1fr); }
+  .publication > .text-link, .publication > .pub-links { grid-column: 1; }
+}
+@media print {
+  .section { padding-block: 1.4rem; }
 }
   </style>
 </head>
@@ -233,37 +330,118 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="shell header-inner">
-      <a class="wordmark" href="#top" aria-label="Oleksandr Galychyn, home">
-        <span class="monogram" aria-hidden="true">OG</span><span>Oleksandr Galychyn</span>
-      </a>
       <nav class="primary-nav" aria-label="Main navigation">
-        <a href="#scales">Research atlas</a>
         <a href="#projects">Projects</a>
+        <a href="#scales">Research atlas</a>
         <a href="#publications">Publications</a>
         <a href="#research">Research areas</a>
         <a href="#methods">Methods</a>
         <a href="#background">Background</a>
+        <a href="#contact">Contact</a>
       </nav>
-      <a class="header-contact" href="#contact">Contact</a>
     </div>
   </header>
 
   <main id="main" class="shell" tabindex="-1">
     <section id="top" class="hero" aria-labelledby="profile-name">
       <div class="hero-content">
-        <p class="eyebrow hero-eyebrow">Postdoctoral Visitor · York University</p>
-        <h1 id="profile-name">Oleksandr<br>Galychyn</h1>
+        <h1 id="profile-name">Oleksandr Galychyn</h1>
         <p class="hero-field">Ecological economics and industrial ecology</p>
+        <p class="eyebrow hero-eyebrow">Postdoctoral Visitor · York University</p>
         <p class="hero-summary"><span data-copy-guard data-nosnippet>Oleksandr Galychyn studies how economies use energy, land, water, and materials. At York University, his work focuses on Canada’s future energy needs and the land used to produce the goods and services Canadians consume.</span></p>
-        <div class="hero-actions">
-          <a class="button button-primary" href="#scales">Open the research atlas</a>
-          <a class="button" href="#publications">View publications</a>
-        </div>
       </div>
       <figure class="hero-photo">
         <img src="assets/toronto-islands.jpg" width="1280" height="1280" alt="Aerial view of the Toronto Islands, harbour, and downtown Toronto">
         <figcaption class="hero-caption"><a href="https://commons.wikimedia.org/wiki/File:Toronto_Islands_2025-05-08.jpg">Toronto Islands and waterfront, photographed by JK Liu in 2025</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" aria-label="Creative Commons Attribution-ShareAlike 4.0 International photo licence">Photo licence</a> · Cropped for display</figcaption>
       </figure>
+    </section>
+
+    <section id="projects" class="section" aria-labelledby="projects-title" data-filter-area>
+      <div class="section-head">
+        <div><h2 id="projects-title">Current projects</h2></div>
+        <p><span data-copy-guard data-nosnippet>At York University, Galychyn studies pathways to a steady-state economy (SSE) in Canada and works on Ecological Footprint and biocapacity accounts. His other research examines solar power forecasting and the circular economy.</span></p>
+      </div>
+      <div class="filter-bar" hidden>
+        <div class="filters" role="group" aria-label="Filter projects by topic">
+          <button type="button" aria-pressed="true" data-filter="all">All topics</button>
+          <button type="button" aria-pressed="false" data-filter="energy">Energy &amp; economy</button>
+          <button type="button" aria-pressed="false" data-filter="footprints">Land &amp; trade</button>
+          <button type="button" aria-pressed="false" data-filter="circular">Circular economy</button>
+        </div>
+        <p class="result-count" role="status" data-count data-singular="project" data-plural="projects"></p>
+      </div>
+      <div class="project-grid">
+        <article id="lowgrow" class="project-card is-featured is-full-width" data-topics="energy" aria-labelledby="lowgrow-title">
+          <div class="project-heading">
+            <p class="tag">Energy &amp; economy</p>
+            <h3 id="lowgrow-title">LowGrow SSE</h3>
+          </div>
+          <div class="project-body">
+            <p><span data-copy-guard data-nosnippet>This ecological macroeconomic model of Canada is used to study low-growth and steady-state scenarios.</span></p>
+            <div class="project-components">
+              <div>
+                <h4>Energy use</h4>
+                <p><span data-copy-guard data-nosnippet>Scenarios explore how changes in transport, buildings, and industry could affect energy use.</span></p>
+              </div>
+              <div>
+                <h4>Business investment</h4>
+                <p><span data-copy-guard data-nosnippet>Scenarios examine how business investment could support a lower-emission economy.</span></p>
+              </div>
+              <div>
+                <h4>Public spending and jobs</h4>
+                <p><span data-copy-guard data-nosnippet>The model explores how public spending and employment could change under different scenarios.</span></p>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article id="ecological-footprint" class="project-card is-featured is-full-width" data-topics="footprints" aria-labelledby="ecological-footprint-title">
+          <div class="project-heading">
+            <p class="tag">Land &amp; trade</p>
+            <h3 id="ecological-footprint-title">Ecological Footprint</h3>
+          </div>
+          <div class="project-body">
+            <div class="project-components">
+              <div>
+                <h4>Ecological Footprint accounts for provinces and territories</h4>
+                <p><span data-copy-guard data-nosnippet>The accounts show how consumption contributes to the Ecological Footprint across Canada’s provinces and territories.</span></p>
+              </div>
+              <div>
+                <h4>Canada’s supply chains and trade</h4>
+                <p><span data-copy-guard data-nosnippet>The project examines how trade connects Canadian consumption to resource use through supply chains.</span></p>
+              </div>
+              <div>
+                <h4>Canada’s built-up land footprint</h4>
+                <p><span data-copy-guard data-nosnippet>This research studies how land occupied by buildings and roads supports Canadian households and industries.</span></p>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article id="enerpredict" class="project-card" data-topics="energy" aria-labelledby="enerpredict-title">
+          <div class="project-heading">
+            <p class="tag">Energy &amp; economy</p>
+            <h3 id="enerpredict-title">EnerPredict</h3>
+          </div>
+          <div class="project-body">
+            <p><span data-copy-guard data-nosnippet>Weather simulations and models trained on data are used to forecast how much electricity wind turbines and solar panels could generate.</span></p>
+            <h4 class="project-detail">Work done so far</h4>
+            <p><span data-copy-guard data-nosnippet>Forecasts of sudden changes in solar power output were developed with contributions from Galychyn. Energy markets in the United States were also analysed as part of his related research.</span></p>
+            <h4 class="project-detail">Review paper</h4>
+            <p><cite>Wind and Solar Energy Forecasting Across Scales over the United States: From Short-Range to Seasonal Domains</cite> (in progress)</p>
+          </div>
+        </article>
+        <article class="project-card" data-topics="circular">
+          <div class="project-heading">
+            <p class="tag">Circular economy</p>
+            <h3>Stylized facts for the circular economy</h3>
+          </div>
+          <div class="project-body">
+            <p><span data-copy-guard data-nosnippet>Galychyn co-authored this review of material use, recycling, and ways to keep products in use longer. The review summarises the evidence behind each finding.</span></p>
+            <p class="project-detail">Accepted for publication in the <cite>Journal of Industrial Ecology</cite>.</p>
+            <a class="text-link" href="https://doi.org/10.2139/ssrn.7028698">Read the Social Science Research Network (SSRN) working paper</a>
+          </div>
+        </article>
+      </div>
+      <p class="empty" data-empty hidden>No projects match this topic.</p>
     </section>
 
     <section id="scales" class="section atlas-explorer" aria-labelledby="scales-title">
@@ -322,98 +500,6 @@
         </div>
       </div>
       <p class="atlas-inspiration">The network perspective was inspired by <a href="https://doi.org/10.1006/jtbi.2000.2234">Fath, Patten, and Choi’s study of how ecological functions complement one another</a>.</p>
-    </section>
-
-    <section id="projects" class="section" aria-labelledby="projects-title" data-filter-area>
-      <div class="section-head">
-        <div><h2 id="projects-title">Current projects</h2></div>
-        <p><span data-copy-guard data-nosnippet>At York University, Galychyn studies pathways to a steady-state economy (SSE) in Canada and works on Ecological Footprint and biocapacity accounts. His other research examines solar power forecasting and the circular economy.</span></p>
-      </div>
-      <div class="filter-bar" hidden>
-        <div class="filters" role="group" aria-label="Filter projects by topic">
-          <button type="button" aria-pressed="true" data-filter="all">All topics</button>
-          <button type="button" aria-pressed="false" data-filter="energy">Energy &amp; economy</button>
-          <button type="button" aria-pressed="false" data-filter="footprints">Land &amp; trade</button>
-          <button type="button" aria-pressed="false" data-filter="circular">Circular economy</button>
-        </div>
-        <p class="result-count" role="status" data-count data-singular="project" data-plural="projects"></p>
-      </div>
-      <div class="project-grid">
-        <article id="lowgrow" class="project-card is-featured is-full-width" data-topics="energy" aria-labelledby="lowgrow-title">
-          <p class="tag">Energy &amp; economy</p>
-          <h3 id="lowgrow-title">LowGrow SSE</h3>
-          <p><span data-copy-guard data-nosnippet>This ecological macroeconomic model of Canada is used to study low-growth and steady-state scenarios.</span></p>
-          <div class="project-components">
-            <div>
-              <h4>Energy use</h4>
-              <p><span data-copy-guard data-nosnippet>Scenarios explore how changes in transport, buildings, and industry could affect energy use.</span></p>
-            </div>
-            <div>
-              <h4>Business investment</h4>
-              <p><span data-copy-guard data-nosnippet>Scenarios examine how business investment could support a lower-emission economy.</span></p>
-            </div>
-            <div>
-              <h4>Public spending and jobs</h4>
-              <p><span data-copy-guard data-nosnippet>The model explores how public spending and employment could change under different scenarios.</span></p>
-            </div>
-          </div>
-        </article>
-        <article id="ecological-footprint" class="project-card is-featured is-full-width" data-topics="footprints" aria-labelledby="ecological-footprint-title">
-          <p class="tag">Land &amp; trade</p>
-          <h3 id="ecological-footprint-title">Ecological Footprint</h3>
-          <div class="project-components">
-            <div>
-              <h4>Ecological Footprint accounts for provinces and territories</h4>
-              <p><span data-copy-guard data-nosnippet>The accounts show how consumption contributes to the Ecological Footprint across Canada’s provinces and territories.</span></p>
-            </div>
-            <div>
-              <h4>Canada’s supply chains and trade</h4>
-              <p><span data-copy-guard data-nosnippet>The project examines how trade connects Canadian consumption to resource use through supply chains.</span></p>
-            </div>
-            <div>
-              <h4>Canada’s built-up land footprint</h4>
-              <p><span data-copy-guard data-nosnippet>This research studies how land occupied by buildings and roads supports Canadian households and industries.</span></p>
-            </div>
-          </div>
-        </article>
-        <article id="enerpredict" class="project-card" data-topics="energy" aria-labelledby="enerpredict-title">
-          <p class="tag">Energy &amp; economy</p>
-          <h3 id="enerpredict-title">EnerPredict</h3>
-          <p><span data-copy-guard data-nosnippet>Weather simulations and models trained on data are used to forecast how much electricity wind turbines and solar panels could generate.</span></p>
-          <h4 class="project-detail">Work done so far</h4>
-          <p><span data-copy-guard data-nosnippet>Forecasts of sudden changes in solar power output were developed with contributions from Galychyn. Energy markets in the United States were also analysed as part of his related research.</span></p>
-          <h4 class="project-detail">Review paper</h4>
-          <p><cite>Wind and Solar Energy Forecasting Across Scales over the United States: From Short-Range to Seasonal Domains</cite> (in progress)</p>
-        </article>
-        <article class="project-card" data-topics="circular">
-          <p class="tag">Circular economy</p>
-          <h3>Stylized facts for the circular economy</h3>
-          <p><span data-copy-guard data-nosnippet>Galychyn co-authored this review of material use, recycling, and ways to keep products in use longer. The review summarises the evidence behind each finding.</span></p>
-          <p class="project-detail">Accepted for publication in the <cite>Journal of Industrial Ecology</cite>.</p>
-          <a class="text-link" href="https://doi.org/10.2139/ssrn.7028698">Read the Social Science Research Network (SSRN) working paper</a>
-        </article>
-      </div>
-      <p class="empty" data-empty hidden>No projects match this topic.</p>
-    </section>
-
-    <section id="earlier-research" class="section" aria-labelledby="earlier-research-title">
-      <div class="section-head">
-        <h2 id="earlier-research-title">Earlier research</h2>
-      </div>
-      <div class="project-grid">
-        <article class="project-card">
-          <p class="tag">University of Florence · 2024</p>
-          <h3>Water management and regional economies</h3>
-          <p><span data-copy-guard data-nosnippet>Models of water availability and regional economies were linked for the Multi-scale Modelization Toward Socio-ecological Transition for Water Management (MUST4Water) project. Potential effects of water shortages on different sectors were examined.</span></p>
-          <a class="text-link" href="#publications">Related software and report</a>
-        </article>
-        <article class="project-card">
-          <p class="tag">Past research · Manuscript in progress</p>
-          <h3>Cycling and electric mobility</h3>
-          <p><span data-copy-guard data-nosnippet>Electric bicycle (e-bike) ownership and use were studied at the University of Limerick, including when commuters cycled instead of driving.</span></p>
-          <p class="project-detail"><span data-copy-guard data-nosnippet>Only the manuscript on e-bike battery use, collection, and recycling in Ireland remains in progress.</span></p>
-        </article>
-      </div>
     </section>
 
     <section id="publications" class="section" aria-labelledby="publications-title" data-filter-area>
@@ -637,17 +723,14 @@
       </div>
       <div class="area-grid">
         <article class="area-card">
-          <span class="area-icon energy" aria-hidden="true"></span>
           <h3>Energy transitions</h3>
           <p><span data-copy-guard data-nosnippet>How electric vehicles, different ways of heating buildings, and more efficient equipment affect demand for electricity and fuel.</span></p>
         </article>
         <article class="area-card">
-          <span class="area-icon land" aria-hidden="true"></span>
           <h3>Land use and trade</h3>
           <p><span data-copy-guard data-nosnippet>How much land is used to produce goods and services, including imports.</span></p>
         </article>
         <article class="area-card">
-          <span class="area-icon circular" aria-hidden="true"></span>
           <h3>Materials and the circular economy</h3>
           <p><span data-copy-guard data-nosnippet>How long materials stay in products and infrastructure, and how much can be reused or recovered afterwards.</span></p>
         </article>
@@ -694,6 +777,34 @@
           <summary>Studying resource flows within cities</summary>
           <p><span data-copy-guard data-nosnippet>Ecological network analysis shows how sectors in a city depend on one another. In the Vienna study, it was combined with emergy accounting, which expresses the environmental work that goes into different resources in a common unit.</span></p>
         </details>
+      </div>
+    </section>
+
+    <section id="earlier-research" class="section" aria-labelledby="earlier-research-title">
+      <div class="section-head">
+        <h2 id="earlier-research-title">Earlier research</h2>
+      </div>
+      <div class="project-grid">
+        <article class="project-card">
+          <div class="project-heading">
+            <p class="tag">University of Florence · 2024</p>
+            <h3>Water management and regional economies</h3>
+          </div>
+          <div class="project-body">
+            <p><span data-copy-guard data-nosnippet>Models of water availability and regional economies were linked for the Multi-scale Modelization Toward Socio-ecological Transition for Water Management (MUST4Water) project. Potential effects of water shortages on different sectors were examined.</span></p>
+            <a class="text-link" href="#publications">Related software and report</a>
+          </div>
+        </article>
+        <article class="project-card">
+          <div class="project-heading">
+            <p class="tag">Past research · Manuscript in progress</p>
+            <h3>Cycling and electric mobility</h3>
+          </div>
+          <div class="project-body">
+            <p><span data-copy-guard data-nosnippet>Electric bicycle (e-bike) ownership and use were studied at the University of Limerick, including when commuters cycled instead of driving.</span></p>
+            <p class="project-detail"><span data-copy-guard data-nosnippet>Only the manuscript on e-bike battery use, collection, and recycling in Ireland remains in progress.</span></p>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -943,7 +1054,7 @@
       const angle = Math.atan2(dy, dx);
       const featured = selected === first || selected === last;
       const arrow = featured ? 7 : 5;
-      context.strokeStyle = featured ? color : '#81a39d';
+      context.strokeStyle = featured ? color : '#7b817e';
       context.lineWidth = featured ? 2.3 : 1.25;
       context.setLineDash(featured ? [] : [3, 4]);
       context.beginPath();
