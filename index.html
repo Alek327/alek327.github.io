@@ -37,6 +37,197 @@
       clip-path: inset(50%);
     }
   </style>
+  <style>
+.atlas-explorer {
+  padding-block: clamp(1.45rem, 3.7vw, 3.3rem) clamp(2.2rem, 4.8vw, 4.1rem);
+  border-top: 0;
+}
+.atlas-explorer .section-head {
+  grid-template-columns: minmax(0, .72fr) minmax(0, 1.28fr);
+  align-items: end;
+  margin-bottom: 1.15rem;
+}
+.atlas-explorer h2 { font-size: clamp(2.65rem, 5vw, 4.15rem); letter-spacing: -.06em; }
+.atlas-explorer .section-head > p { max-width: 47ch; }
+.atlas-interactive {
+  --atlas-highlight: #f0cb89;
+  --atlas-accent-dark: #77602d;
+}
+.atlas-interactive[data-topic="energy"] {
+  --atlas-highlight: #a8e4ce;
+  --atlas-accent-dark: #265b4c;
+}
+.atlas-interactive[data-topic="vienna"] {
+  --atlas-highlight: #d6cef5;
+  --atlas-accent-dark: #594771;
+}
+.atlas-topics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .45rem;
+  margin-bottom: .55rem;
+}
+.atlas-topics button {
+  min-height: 3.1rem;
+  padding: .55rem .72rem;
+  border: 1px solid var(--line);
+  border-radius: .3rem;
+  background: var(--white);
+  color: var(--accent-deep);
+  font-size: .94rem;
+  font-weight: 720;
+  line-height: 1.24;
+}
+.atlas-topics button:hover { border-color: var(--accent); background: var(--soft); }
+.atlas-topics button[aria-pressed="true"] {
+  color: #f7f9f7;
+  background: var(--accent-deep);
+  border-color: var(--accent-deep);
+  box-shadow: inset 0 -.2rem var(--atlas-highlight);
+}
+.atlas-shell {
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: .45rem;
+}
+.atlas-toolbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: .75rem 1.4rem;
+  align-items: center;
+  padding: .9rem 1.05rem;
+  border-bottom: 1px solid var(--line);
+  background: #f2f3eb;
+}
+.atlas-question { font: 700 1.04rem/1.25 system-ui, sans-serif; }
+.atlas-directions { display: flex; gap: .3rem; }
+.atlas-directions button {
+  min-height: 2.75rem;
+  padding: .45rem .62rem;
+  border: 1px solid #aab9ba;
+  border-radius: .25rem;
+  background: #fff;
+  color: var(--ink);
+  font-size: .86rem;
+  font-weight: 650;
+  line-height: 1.2;
+}
+.atlas-directions button:hover { border-color: var(--accent); }
+.atlas-directions button[aria-pressed="true"] {
+  background: var(--atlas-highlight);
+  border-color: var(--atlas-accent-dark);
+  color: #172d34;
+}
+.atlas-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.16fr) minmax(0, .84fr);
+}
+.atlas-figure {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  min-width: 0;
+  margin: 0;
+  align-self: stretch;
+  background: #122d39;
+  color: #e2eced;
+}
+.atlas-map {
+  position: relative;
+  min-height: clamp(16.5rem, 26vw, 21rem);
+  background:
+    radial-gradient(ellipse at 50% 48%, #32616a69, transparent 72%),
+    radial-gradient(circle, #d3eee862 1px, transparent 1.25px) center/25px 25px,
+    #122d39;
+}
+.atlas-lines, .atlas-nodes { position: absolute; inset: 0; width: 100%; height: 100%; }
+.atlas-lines { pointer-events: none; }
+.atlas-nodes button {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  transform: translate(-50%, -50%);
+  min-height: 3.85rem;
+  width: min(26%, 10.25rem);
+  padding: .48rem .45rem;
+  border: 1px solid #96b7b9;
+  border-radius: .2rem;
+  color: #f7faf6;
+  background: #1b3c48;
+  text-align: center;
+  line-height: 1.18;
+}
+.atlas-nodes button:nth-child(1) { --x: 17%; --y: 50%; }
+.atlas-nodes button:nth-child(2) { --x: 50%; --y: 22%; }
+.atlas-nodes button:nth-child(3) { --x: 50%; --y: 78%; }
+.atlas-nodes button:nth-child(4) { --x: 83%; --y: 50%; }
+.atlas-nodes button.is-start { border-color: var(--atlas-highlight); }
+.atlas-nodes button:hover { background: #285462; }
+.atlas-nodes button:focus-visible { outline-color: #ffe2a2; }
+.atlas-nodes button small {
+  display: block;
+  margin-bottom: .24rem;
+  color: #d4e8e3;
+  font-size: .77rem;
+}
+.atlas-nodes button strong { display: block; font-size: .97rem; }
+.atlas-nodes button[aria-pressed="true"] {
+  color: #162d34;
+  background: var(--atlas-highlight);
+  border-color: var(--atlas-highlight);
+  box-shadow: 0 0 0 .25rem #e3edc325;
+}
+.atlas-nodes button[aria-pressed="true"] small { color: #324247; }
+.atlas-figure figcaption {
+  padding: .72rem .9rem;
+  border-top: 1px solid #486470;
+  color: #d2e2e4;
+  font-size: .85rem;
+  line-height: 1.4;
+}
+.atlas-reading { align-self: center; min-width: 0; padding: clamp(1.1rem, 2.6vw, 2.1rem); }
+.atlas-source { color: var(--atlas-accent-dark); font-size: .9rem; font-weight: 740; }
+.atlas-reading h4 {
+  margin: .48rem 0 .6rem;
+  color: var(--ink);
+  font: 400 clamp(1.75rem, 3vw, 2.38rem)/1.05 var(--serif);
+  letter-spacing: -.035em;
+}
+.atlas-description, .atlas-evidence dd, .atlas-inspiration { color: var(--muted); }
+.atlas-method { margin-top: .9rem; padding: .52rem 0; border-block: 1px solid var(--line); }
+.atlas-method summary { min-height: 2rem; cursor: pointer; font-weight: 700; color: var(--accent-deep); }
+.atlas-evidence { margin: .2rem 0 .55rem; }
+.atlas-evidence > div { padding-block: .42rem; }
+.atlas-evidence > div + div { border-top: 1px solid var(--line); }
+.atlas-evidence dt { color: var(--ink); font-weight: 750; }
+.atlas-evidence dd { margin: .18rem 0 0; }
+.atlas-reference { display: inline-block; margin-bottom: .28rem; }
+.atlas-study { display: inline-block; margin-top: .7rem; }
+.atlas-inspiration { margin-top: .85rem; max-width: 100ch; font-size: .9rem; }
+
+@media (max-width: 56rem) {
+  .atlas-toolbar { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 47rem) {
+  .atlas-explorer .section-head, .atlas-grid { grid-template-columns: minmax(0, 1fr); }
+  .atlas-directions button { flex: 1; }
+  .atlas-map { min-height: clamp(14rem, 56vw, 18rem); }
+  .atlas-nodes button { width: min(44%, 11rem); }
+  .atlas-nodes button:nth-child(1) { --x: 25%; --y: 25%; }
+  .atlas-nodes button:nth-child(2) { --x: 75%; --y: 25%; }
+  .atlas-nodes button:nth-child(3) { --x: 25%; --y: 75%; }
+  .atlas-nodes button:nth-child(4) { --x: 75%; --y: 75%; }
+}
+@media (max-width: 29rem) {
+  .atlas-topics button { font-size: .85rem; padding-inline: .3rem; }
+  .atlas-nodes button strong { font-size: .87rem; }
+  .atlas-toolbar { padding: .75rem; }
+}
+@media print {
+  .atlas-topics, .atlas-figure, .atlas-directions { display: none; }
+  .atlas-grid { grid-template-columns: minmax(0, 1fr); }
+}
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -46,6 +237,7 @@
         <span class="monogram" aria-hidden="true">OG</span><span>Oleksandr Galychyn</span>
       </a>
       <nav class="primary-nav" aria-label="Main navigation">
+        <a href="#scales">Research atlas</a>
         <a href="#projects">Projects</a>
         <a href="#publications">Publications</a>
         <a href="#research">Research areas</a>
@@ -64,7 +256,7 @@
         <p class="hero-field">Ecological economics and industrial ecology</p>
         <p class="hero-summary"><span data-copy-guard data-nosnippet>Oleksandr Galychyn studies how economies use energy, land, water, and materials. At York University, his work focuses on Canada’s future energy needs and the land used to produce the goods and services Canadians consume.</span></p>
         <div class="hero-actions">
-          <a class="button button-primary" href="#projects">Explore current projects</a>
+          <a class="button button-primary" href="#scales">Open the research atlas</a>
           <a class="button" href="#publications">View publications</a>
         </div>
       </div>
@@ -72,6 +264,64 @@
         <img src="assets/toronto-islands.jpg" width="1280" height="1280" alt="Aerial view of the Toronto Islands, harbour, and downtown Toronto">
         <figcaption class="hero-caption"><a href="https://commons.wikimedia.org/wiki/File:Toronto_Islands_2025-05-08.jpg">Toronto Islands and waterfront, photographed by JK Liu in 2025</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" aria-label="Creative Commons Attribution-ShareAlike 4.0 International photo licence">Photo licence</a> · Cropped for display</figcaption>
       </figure>
+    </section>
+
+    <section id="scales" class="section atlas-explorer" aria-labelledby="scales-title">
+      <div class="section-head">
+        <h2 id="scales-title">Research atlas</h2>
+        <p>Choose a topic and select a point on the map to see how places, people, and industries are connected.</p>
+      </div>
+      <noscript>
+        <p>Read about <a href="#ecological-footprint">Canada’s built-up land</a>, <a href="#lowgrow">road transport energy in Canada</a>, or <a href="https://doi.org/10.1016/j.clpl.2022.100019">Vienna’s industry networks</a>.</p>
+      </noscript>
+      <div class="atlas-interactive" data-topic="land" hidden>
+        <div class="atlas-topics" role="group" aria-label="Choose a research question">
+          <button type="button" data-atlas-topic="land" aria-pressed="true">Built-up land</button>
+          <button type="button" data-atlas-topic="energy" aria-pressed="false">Transport energy</button>
+          <button type="button" data-atlas-topic="vienna" aria-pressed="false">Vienna’s industries</button>
+        </div>
+        <div class="atlas-shell">
+          <div class="atlas-toolbar">
+            <h3 class="atlas-question"></h3>
+            <div class="atlas-directions" role="group" aria-label="Choose where to start">
+              <button type="button" data-atlas-direction="forward" aria-pressed="true"></button>
+              <button type="button" data-atlas-direction="reverse" aria-pressed="false"></button>
+            </div>
+          </div>
+          <div class="atlas-grid">
+            <figure class="atlas-figure">
+              <div class="atlas-map">
+                <canvas class="atlas-lines" aria-hidden="true"></canvas>
+                <div class="atlas-nodes" role="group" aria-label="Follow the connections">
+                  <button type="button" data-atlas-node="0" aria-pressed="true" aria-controls="atlas-detail"><small></small><strong></strong></button>
+                  <button type="button" data-atlas-node="1" aria-pressed="false" aria-controls="atlas-detail"><small></small><strong></strong></button>
+                  <button type="button" data-atlas-node="2" aria-pressed="false" aria-controls="atlas-detail"><small></small><strong></strong></button>
+                  <button type="button" data-atlas-node="3" aria-pressed="false" aria-controls="atlas-detail"><small></small><strong></strong></button>
+                </div>
+              </div>
+              <figcaption>Illustrative network. Arrows show the direction in which each connection can be traced.</figcaption>
+            </figure>
+            <div class="atlas-reading" id="atlas-detail" data-nosnippet>
+              <div class="atlas-response" aria-live="polite" aria-atomic="true">
+                <p class="atlas-source"></p>
+                <h4></h4>
+                <p class="atlas-description" data-copy-guard></p>
+              </div>
+              <details class="atlas-method">
+                <summary>Methods and evidence</summary>
+                <dl class="atlas-evidence">
+                  <div><dt></dt><dd data-copy-guard></dd></div>
+                  <div><dt></dt><dd data-copy-guard></dd></div>
+                  <div><dt></dt><dd data-copy-guard></dd></div>
+                </dl>
+                <a class="text-link atlas-reference"></a>
+              </details>
+              <a class="text-link atlas-study"></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="atlas-inspiration">The network perspective was inspired by <a href="https://doi.org/10.1006/jtbi.2000.2234">Fath, Patten, and Choi’s study of how ecological functions complement one another</a>.</p>
     </section>
 
     <section id="projects" class="section" aria-labelledby="projects-title" data-filter-area>
@@ -579,6 +829,199 @@
         }
       });
     }
+  </script>
+  <script>
+{
+  const atlasCases = {
+    land: {
+      question: 'How is land use linked to what people buy?',
+      directions: ['Start with the land', 'Start with purchases'],
+      source: 'Ecological Footprint · Research in progress',
+      link: ['Read about Canada’s built-up land', '#ecological-footprint'],
+      evidence: [
+        ['Scope and units', 'The 2019 analysis covers land occupied by buildings and roads in Canada. Physical area is estimated in hectares. In Ecological Footprint accounting, global hectares are used to compare areas at world-average productivity.'],
+        ['Method', 'Land is assigned first to households and industries. Multi-regional input–output tables are then used to trace industrial land occupation through supply chains to final purchases.'],
+        ['Validation in progress', 'Checks against mapped land area are being developed. The atlas illustrates the links being traced.'],
+      ],
+      reference: ['Read Global Footprint Network’s accounting definitions', 'https://footprintnetwork.org/our-work/ecological-footprint/'],
+      nodes: [
+        ['Land', 'Buildings and roads', 'Where is land occupied?', 'Land is occupied by homes, workplaces, and roads. The area they cover is estimated and assigned to the households and industries that use it.'],
+        ['Direct use', 'Households', 'What land is used by households?', 'Land is used directly where homes are built. Households are also linked to land used by the businesses that supply what they buy.'],
+        ['Business use', 'Industries', 'What land is used by industries?', 'Land is occupied by factories and other workplaces. Part of a factory’s land use can be linked to purchases of goods made with its products.'],
+        ['Consumption', 'Goods and services', 'Whose purchases are linked to land use?', 'Land used at several stages of production can be linked to a final purchase. For example, the land used to make construction materials can be connected to demand for buildings.'],
+      ],
+    },
+    energy: {
+      question: 'What has to be counted when cars switch to electricity?',
+      directions: ['Start with road travel', 'Start with energy supply'],
+      source: 'LowGrow · Scenario modelling',
+      link: ['Read about the LowGrow project', '#lowgrow'],
+      evidence: [
+        ['Scenario comparison', 'Canadian scenarios with different assumptions about road electrification are compared. Fuel and electricity use by vehicles and losses during energy conversion are tracked.'],
+        ['Model', 'Road transport is analysed within LowGrow, a model of the Canadian economy. The original model structure was published by Tim Jackson and Peter Victor.'],
+        ['Interpretation', 'Scenario results depend on assumptions about the pace of electrification, vehicle efficiency, and how electricity is generated.'],
+      ],
+      reference: ['Read the original LowGrow model paper', 'https://doi.org/10.1016/j.ecolecon.2020.106787'],
+      nodes: [
+        ['Transport', 'Road travel', 'What is used to make a trip?', 'Fuel or electricity is used by vehicles. When a trip is made in an electric vehicle, electricity is counted at the vehicle.'],
+        ['Fuel', 'Petrol and diesel', 'How is road fuel use counted?', 'Petrol and diesel are counted where they are used. In LowGrow, scenarios with different levels of road electrification can be compared.'],
+        ['Electricity', 'Charging and generation', 'Where is electricity generated?', 'Electricity used for charging is supplied through the power system. Some energy can be lost when fuels are converted into electricity.'],
+        ['Canada', 'Energy supply', 'How is the wider energy system examined?', 'In the model, road travel is connected to the supply of fuels and electricity. The effect of different assumptions can be examined across the energy system.'],
+      ],
+    },
+    vienna: {
+      question: 'How are industries connected in Vienna’s economy?',
+      directions: ['Start with one industry', 'Start with the city'],
+      source: 'Vienna · Published study',
+      connections: [[0, 1], [1, 2], [1, 3], [2, 3]],
+      link: ['Read the Vienna network study', 'https://doi.org/10.1016/j.clpl.2022.100019'],
+      evidence: [
+        ['Inputs', 'Input–output tables for Vienna were extended with emergy, a measure of the environmental work needed to supply resources, expressed in a common energy unit.'],
+        ['Method', 'Ecological network analysis was used to examine direct and indirect links between industries.'],
+        ['Published finding', 'Agriculture, forestry, and fishing showed the greatest energy dependence on other sectors in the Vienna model. The ranking applies to the sectors represented in that case study.'],
+      ],
+      reference: ['Read the related Vienna footprint comparison', 'https://doi.org/10.1016/j.clpl.2024.100058'],
+      nodes: [
+        ['Within an industry', 'A local industry', 'What is used directly?', 'Energy and materials used by an industry itself are counted as direct use. Electricity used to run equipment is one example.'],
+        ['One link', 'Direct suppliers', 'What is bought from other industries?', 'Goods and services are purchased from suppliers. These transactions were used to represent direct connections between industries.'],
+        ['Several links', 'Earlier suppliers', 'What is used further back?', 'Goods and services are also bought by suppliers from other producers. These connections were examined to see how industries depend on one another indirectly.'],
+        ['Across the city', 'Vienna’s economy', 'What can be seen across the network?', 'Direct and indirect connections were examined together in the Vienna study. This made it possible to study how industries depended on one another across the city’s economy.'],
+      ],
+    },
+  };
+
+  const atlas = document.querySelector('.atlas-interactive');
+  const choices = [...atlas.querySelectorAll('[data-atlas-topic]')];
+  const directions = [...atlas.querySelectorAll('[data-atlas-direction]')];
+  const nodes = [...atlas.querySelectorAll('[data-atlas-node]')];
+  const canvas = atlas.querySelector('.atlas-lines');
+  const context = canvas.getContext('2d');
+  const method = atlas.querySelector('.atlas-method');
+  const question = atlas.querySelector('.atlas-question');
+  const source = atlas.querySelector('.atlas-source');
+  const title = atlas.querySelector('.atlas-reading h4');
+  const description = atlas.querySelector('.atlas-description');
+  const study = atlas.querySelector('.atlas-study');
+  const evidenceRows = [...atlas.querySelectorAll('.atlas-evidence > div')];
+  const reference = atlas.querySelector('.atlas-reference');
+  const connections = [[0, 1], [0, 2], [1, 3], [2, 3]];
+  let topic = 'land';
+  let reversed = false;
+  let selected = 0;
+
+  function rectInMap(node, map) {
+    const rect = node.getBoundingClientRect();
+    return {
+      x: rect.left + rect.width / 2 - map.left,
+      y: rect.top + rect.height / 2 - map.top,
+      rx: rect.width / 2 + 5,
+      ry: rect.height / 2 + 5,
+    };
+  }
+
+  function edgeOfNode(node, dx, dy) {
+    const f = 1 / Math.max(Math.abs(dx) / node.rx, Math.abs(dy) / node.ry);
+    return {x: node.x + dx * f, y: node.y + dy * f};
+  }
+
+  function drawAtlas() {
+    if (!context) return;
+    const map = canvas.getBoundingClientRect();
+    if (!map.width || !map.height) return;
+    const scale = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(map.width * scale);
+    canvas.height = Math.round(map.height * scale);
+    context.setTransform(scale, 0, 0, scale, 0, 0);
+    context.lineCap = 'round';
+    context.lineJoin = 'round';
+
+    const color = getComputedStyle(atlas).getPropertyValue('--atlas-highlight').trim();
+    const points = nodes.map(node => rectInMap(node, map));
+    for (const [first, last] of atlasCases[topic].connections ?? connections) {
+      const a = points[reversed ? last : first];
+      const b = points[reversed ? first : last];
+      const dx = b.x - a.x;
+      const dy = b.y - a.y;
+      const start = edgeOfNode(a, dx, dy);
+      const end = edgeOfNode(b, -dx, -dy);
+      const angle = Math.atan2(dy, dx);
+      const featured = selected === first || selected === last;
+      const arrow = featured ? 7 : 5;
+      context.strokeStyle = featured ? color : '#81a39d';
+      context.lineWidth = featured ? 2.3 : 1.25;
+      context.setLineDash(featured ? [] : [3, 4]);
+      context.beginPath();
+      context.moveTo(start.x, start.y);
+      context.lineTo(end.x, end.y);
+      context.stroke();
+      context.setLineDash([]);
+      context.beginPath();
+      context.moveTo(end.x - arrow * Math.cos(angle - .56), end.y - arrow * Math.sin(angle - .56));
+      context.lineTo(end.x, end.y);
+      context.lineTo(end.x - arrow * Math.cos(angle + .56), end.y - arrow * Math.sin(angle + .56));
+      context.stroke();
+    }
+  }
+
+  function updateAtlas() {
+    const current = atlasCases[topic];
+    atlas.dataset.topic = topic;
+    for (const button of choices) {
+      button.setAttribute('aria-pressed', String(button.dataset.atlasTopic === topic));
+    }
+    directions.forEach((button, index) => {
+      button.textContent = current.directions[index];
+      button.setAttribute('aria-pressed', String(Boolean(index) === reversed));
+    });
+    nodes.forEach((node, index) => {
+      const [scale, label] = current.nodes[index];
+      node.querySelector('small').textContent = scale;
+      node.querySelector('strong').textContent = label;
+      node.setAttribute('aria-pressed', String(index === selected));
+      node.classList.toggle('is-start', index === (reversed ? 3 : 0));
+    });
+    const [, , heading, body] = current.nodes[selected];
+    question.textContent = current.question;
+    source.textContent = current.source;
+    title.textContent = heading;
+    description.textContent = body;
+    evidenceRows.forEach((row, index) => {
+      const [label, text] = current.evidence[index];
+      row.querySelector('dt').textContent = label;
+      row.querySelector('dd').textContent = text;
+    });
+    [reference.textContent, reference.href] = current.reference;
+    [study.textContent, study.href] = current.link;
+    drawAtlas();
+  }
+
+  for (const button of choices) {
+    button.addEventListener('click', () => {
+      topic = button.dataset.atlasTopic;
+      selected = 0;
+      reversed = false;
+      method.open = false;
+      updateAtlas();
+    });
+  }
+  for (const button of directions) {
+    button.addEventListener('click', () => {
+      reversed = button.dataset.atlasDirection === 'reverse';
+      selected = reversed ? 3 : 0;
+      updateAtlas();
+    });
+  }
+  for (const button of nodes) {
+    button.addEventListener('click', () => {
+      selected = Number(button.dataset.atlasNode);
+      updateAtlas();
+    });
+  }
+
+  atlas.hidden = false;
+  updateAtlas();
+  new ResizeObserver(drawAtlas).observe(canvas);
+}
   </script>
 </body>
 </html>
