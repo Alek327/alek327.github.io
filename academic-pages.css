@@ -529,7 +529,8 @@ a:hover { color: var(--accent-deep); }
 .feature-copy p { color: var(--muted); margin-top: .85rem; }
 .feature-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .45rem 1.3rem; margin: 1rem 0 0; padding: 0; list-style: none; }
 .feature-links li a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--accent); }
-.feature-image img { background: #fff; }
+.feature-image img { display: block; width: 100%; height: auto; border-radius: .5rem; }
+.feature-image figcaption { margin-top: .65rem; color: var(--muted); font-size: .84rem; line-height: 1.5; }
 .profile-callout { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem 2.5rem; }
 .profile-callout p { color: var(--muted); max-width: 69ch; margin-top: .8rem; }
 .profile-callout .hero-actions { margin: 0; }
