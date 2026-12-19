@@ -11,7 +11,7 @@
   <title>Oleksandr Galychyn · Ecological Economics</title>
   <link rel="stylesheet" href="styles.css?v=20261213-catalogue">
   <link rel="icon" href="assets/monogram.png">
-  <link rel="stylesheet" href="academic-pages.css?v=ontario-energy-photo">
+  <link rel="stylesheet" href="academic-pages.css?v=research-first-layout">
   <script src="homepage-links.js" defer></script>
   <script src="reuse-notice.js" defer></script>
 </head>
@@ -36,7 +36,13 @@
         <div class="cover-copy">
           <p class="cover-field">Ecological economics and industrial ecology</p>
           <h1 id="profile-name">Oleksandr Galychyn</h1>
-          <p class="cover-affiliation" id="profile-affiliation">Postdoctoral Visitor · York University</p>
+          <div class="cover-byline">
+            <img class="cover-portrait" src="oleksandr-galychyn-york.png" width="436" height="404" alt="Portrait of Oleksandr Galychyn">
+            <div>
+              <p class="cover-affiliation" id="profile-affiliation">Postdoctoral Visitor · York University</p>
+              <a class="cover-profile" href="https://www.yorku.ca/euc/research-spotlight/understanding-how-economies-depend-on-energy-resources-and-the-environment/">York University profile and portrait source</a>
+            </div>
+          </div>
           <p class="hero-summary"><span data-copy-guard data-nosnippet>Oleksandr Galychyn studies how economies use energy, land, water, and materials. At York University, his work focuses on Canada’s future energy needs and the land used to produce the goods and services Canadians consume.</span></p>
           <div class="hero-actions">
             <a class="button button-primary" href="projects.html">Explore current projects</a>
@@ -44,11 +50,8 @@
           </div>
         </div>
         <figure class="cover-visual">
-          <div class="cover-photos">
-            <img class="cover-city" src="assets/toronto-islands.jpg" width="1280" height="1280" alt="Aerial view of the Toronto Islands and waterfront">
-            <img class="cover-portrait" src="oleksandr-galychyn-york.png" width="436" height="404" alt="Portrait of Oleksandr Galychyn">
-          </div>
-          <figcaption><a href="https://www.yorku.ca/euc/research-spotlight/understanding-how-economies-depend-on-energy-resources-and-the-environment/">Portrait from York University</a> · <a href="https://commons.wikimedia.org/wiki/File:Toronto_Islands_2025-05-08.jpg">Toronto photo by JK Liu</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">Photo licence</a> · Cropped for display</figcaption>
+          <img class="cover-landscape" src="ganaraska-wind-farm-2026.jpg" width="1280" height="853" fetchpriority="high" alt="Wind turbines beyond harvested fields and farm buildings in Clarington, Ontario">
+          <figcaption>Ganaraska Wind Farm, Clarington, Ontario · 30 October 2026<br><a href="https://commons.wikimedia.org/wiki/File:Ganaraska_Wind_Farm,_October_30_2026_(01).jpg">Photo by Dillan Payne</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" aria-label="Creative Commons Attribution–ShareAlike 4.0 International">Photo licence</a> · Resized for display.</figcaption>
         </figure>
       </div>
     </section>
@@ -63,19 +66,19 @@
           <a class="button button-outline" href="projects.html">Project directory</a>
         </div>
         <div class="directory-deck">
-          <article class="directory-tile">
+          <article class="directory-tile" data-theme="energy">
             <p class="pub-source">Energy and the economy</p>
-            <h3><a href="projects.html#lowgrow">LowGrow SSE</a></h3>
+            <h3><a href="projects.html#lowgrow">LowGrow SSE <span class="tile-arrow" aria-hidden="true">→</span></a></h3>
             <p><span data-copy-guard data-nosnippet>Canada’s future energy use is examined under low-growth and steady-state scenarios.</span></p>
           </article>
-          <article class="directory-tile">
+          <article class="directory-tile" data-theme="footprints">
             <p class="pub-source">Land and trade</p>
-            <h3><a href="projects.html#ecological-footprint">Ecological Footprint</a></h3>
+            <h3><a href="projects.html#ecological-footprint">Ecological Footprint <span class="tile-arrow" aria-hidden="true">→</span></a></h3>
             <p><span data-copy-guard data-nosnippet>Resource use is traced across Canadian provinces and territories and through the supply chains that serve them.</span></p>
           </article>
-          <article class="directory-tile">
+          <article class="directory-tile" data-theme="forecast">
             <p class="pub-source">Solar and wind power</p>
-            <h3><a href="projects.html#enerpredict">EnerPredict</a></h3>
+            <h3><a href="projects.html#enerpredict">EnerPredict <span class="tile-arrow" aria-hidden="true">→</span></a></h3>
             <p><span data-copy-guard data-nosnippet>Weather simulations and models trained on data are used to forecast electricity generation.</span></p>
           </article>
         </div>
@@ -99,10 +102,11 @@
             <a class="button button-primary" href="research.html#scales">Explore the research atlas</a>
           </div>
         </div>
-        <figure class="feature-image">
-          <img src="ganaraska-wind-farm-2026.jpg" width="1280" height="853" loading="lazy" alt="Wind turbines beyond harvested fields and farm buildings in Clarington, Ontario">
-          <figcaption>Ganaraska Wind Farm and surrounding farmland in Clarington, Ontario, 30 October 2026. <a href="https://commons.wikimedia.org/wiki/File:Ganaraska_Wind_Farm,_October_30_2026_(01).jpg">Photo by Dillan Payne</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" aria-label="Creative Commons Attribution–ShareAlike 4.0 International">Photo licence</a> · Resized for display.</figcaption>
-        </figure>
+        <ul class="method-paths" aria-label="Examples from current research">
+          <li><a href="research.html#scales"><strong>Buildings, roads and supply chains</strong><span data-copy-guard data-nosnippet>Land occupied by buildings and roads is traced through supply chains to final purchases.</span></a></li>
+          <li><a href="projects.html#lowgrow"><strong>Canada’s energy scenarios</strong><span data-copy-guard data-nosnippet>Changes in transport, buildings and industry are examined in LowGrow SSE.</span></a></li>
+          <li><a href="projects.html#enerpredict"><strong>Wind and solar forecasting</strong><span data-copy-guard data-nosnippet>Electricity generation is forecast using weather simulations and models trained on data.</span></a></li>
+        </ul>
       </div>
     </section>
 
@@ -115,18 +119,18 @@
           </div>
           <a class="button button-outline" href="publications.html">Browse all research outputs</a>
         </div>
-        <div class="directory-deck">
-          <article class="directory-tile">
+        <div class="directory-deck outputs-deck">
+          <article class="directory-tile" data-theme="accepted">
             <p class="pub-source">Accepted · <cite>Journal of Industrial Ecology</cite></p>
-            <h3><a href="publications.html#stylized-facts">Stylized Facts for the Circular Economy – A Knowledge Synthesis</a></h3>
+            <h3><a href="publications.html#stylized-facts">Stylized Facts for the Circular Economy – A Knowledge Synthesis <span class="tile-arrow" aria-hidden="true">→</span></a></h3>
           </article>
           <article class="directory-tile">
             <p class="pub-source">Published · <cite>Cleaner Production Letters</cite></p>
-            <h3><a href="publications.html#vienna-footprint">An urban emergy footprint</a></h3>
+            <h3><a href="publications.html#vienna-footprint">An urban emergy footprint <span class="tile-arrow" aria-hidden="true">→</span></a></h3>
           </article>
           <article class="directory-tile">
             <p class="pub-source">Research software</p>
-            <h3><a href="publications.html#software-review-extraction">Data extraction from research papers</a></h3>
+            <h3><a href="publications.html#software-review-extraction">Data extraction from research papers <span class="tile-arrow" aria-hidden="true">→</span></a></h3>
           </article>
         </div>
       </div>
