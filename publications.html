@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#111d34">
+  <meta name="theme-color" content="#0c162d">
   <meta name="description" content="Oleksandr Galychyn’s research at York University and beyond, including work on energy, land, trade, water, transport, and the circular economy.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Publications · Oleksandr Galychyn">
@@ -11,7 +11,7 @@
   <title>Publications · Oleksandr Galychyn</title>
   <link rel="stylesheet" href="styles.css?v=20261213-catalogue">
   <link rel="icon" href="assets/monogram.png">
-  <link rel="stylesheet" href="academic-pages.css?v=navy-20261218">
+  <link rel="stylesheet" href="academic-pages.css?v=forum-layout-20261218">
   <script src="site.js?v=20261213-catalogue" defer></script>
   <script src="reuse-notice.js" defer></script>
 </head>
@@ -19,14 +19,14 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header" id="top">
     <div class="shell header-inner">
-      <a class="site-name" href="./">Oleksandr Galychyn</a>
+      <a class="site-name" href="./"><img src="assets/monogram.png" width="30" height="30" alt="">Oleksandr Galychyn</a>
       <nav class="primary-nav" aria-label="Main navigation">
         <a href="./">Home</a>
-        <a href="research.html">Research</a>
         <a href="projects.html">Projects</a>
+        <a href="research.html">Research</a>
         <a href="publications.html" aria-current="page">Publications</a>
         <a href="background.html">Background</a>
-        <a href="contact.html">Contact</a>
+        <a href="contact.html" class="nav-contact">Contact</a>
       </nav>
     </div>
   </header>
@@ -64,12 +64,12 @@
       </div>
       <p class="result-count publication-count" role="status" data-count data-singular="work" data-plural="works" hidden></p>
       <div class="publication-list">
-        <article class="publication" data-topics="circular" data-kind="accepted" data-rg-record="21">
+        <article class="publication" data-topics="circular" data-kind="accepted" data-rg-record="21" id="stylized-facts">
           <span class="pub-year">2026</span>
           <div><p class="pub-source">Accepted for publication in the <cite>Journal of Industrial Ecology</cite></p><h3>Stylized Facts for the Circular Economy – A Knowledge Synthesis</h3><p class="pub-authors">Stefan Pauliuk, Oleksandr Galychyn, Jennifer Hawkin, and co-authors</p></div>
           <a class="text-link" href="https://doi.org/10.2139/ssrn.7028698" aria-label="Read the SSRN working-paper version of Stylized Facts for the Circular Economy">Read SSRN working paper</a>
         </article>
-        <article class="publication" data-topics="mobility" data-kind="tools">
+        <article class="publication" data-topics="mobility" data-kind="tools" id="software-review-extraction">
           <span class="pub-year">2026</span>
           <div><p class="pub-source">Research software</p><h3>Data extraction from research papers</h3><p class="pub-authors">Text from research papers is sorted into review categories, with a record of how each passage was classified.</p><p class="pub-authors">Oleksandr Galychyn</p></div>
           <div class="pub-links"><a class="text-link" href="https://github.com/Alek327/Data-extraction-pipeline" aria-label="GitHub code for Data extraction from research papers">GitHub code</a><a class="text-link" href="https://doi.org/10.5281/zenodo.18247731" aria-label="Zenodo archive for Data extraction from research papers">Zenodo archive</a></div>
@@ -89,7 +89,7 @@
           <div><p class="pub-source">Research software · R scripts</p><h3>Multi-Regional Economic &amp; Workforce Analytics Suite: Labor Force Analysis by Gender and Skill Breakdown</h3><p class="pub-authors">Oleksandr Galychyn</p></div>
           <div class="pub-links"><a class="text-link" href="https://github.com/Alek327/Labor-Force-Analysis-by-Gender-and-Skill-Breakdown" aria-label="Labour-force code on GitHub for Labour-force analysis by gender and skill">Labour-force code on GitHub</a><a class="text-link" href="https://doi.org/10.5281/zenodo.15200175" aria-label="Zenodo archive for Labour-force analysis by gender and skill">Zenodo archive</a><a class="text-link" href="https://doi.org/10.13140/RG.2.2.31964.91526" aria-label="ResearchGate record for Labour-force analysis by gender and skill">ResearchGate record</a></div>
         </article>
-        <article class="publication" data-topics="footprints urban" data-kind="published data" data-rg-record="34">
+        <article class="publication" data-topics="footprints urban" data-kind="published data" data-rg-record="34" id="vienna-footprint">
           <span class="pub-year">2024</span>
           <div><p class="pub-source">Cleaner Production Letters · Journal article</p><h3>An urban emergy footprint: Comparing supply- and use-extended input-output models for the case of Vienna, Austria</h3><p class="pub-authors">Oleksandr Galychyn, Brian D. Fath, Dominik Wiedenhofer, Elvira Buonocore, and Pier Paolo Franzese</p></div>
           <div class="pub-links"><a class="text-link" href="https://doi.org/10.1016/j.clpl.2024.100058" aria-label="Read An urban emergy footprint">Read paper</a><a class="text-link" href="https://doi.org/10.13140/RG.2.2.27652.13442" aria-label="Supplementary data for An urban emergy footprint" data-rg-record="30">Supplementary data</a></div>
@@ -247,12 +247,27 @@
   </main>
   <footer class="site-footer">
     <div class="shell footer-inner">
+      <div class="footer-identity">
+        <strong>Oleksandr Galychyn</strong>
+        <p>Ecological economics and industrial ecology</p>
+        <a href="#top">Back to top</a>
+      </div>
+      <div>
+        <p class="footer-heading" id="footer-pages">Site directory</p>
+        <nav class="footer-nav" aria-labelledby="footer-pages">
+          <a href="./">Home</a>
+          <a href="projects.html">Projects</a>
+          <a href="research.html">Research</a>
+          <a href="publications.html">Publications</a>
+          <a href="background.html">Background</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+      </div>
       <div id="copyright">
         <p><strong>Copyright and reuse</strong></p>
         <p>© 2026 Oleksandr Galychyn. Permission is required to reproduce or redistribute original website text and diagrams, except as permitted by law.</p>
         <p>The photograph, publications and software are governed by their own licences or terms. <a href="contact.html#contact">Contact for permission requests</a>.</p>
       </div>
-      <a href="#top">Back to top</a>
     </div>
   </footer>
   <p class="copy-guard-notice" role="status" id="copy-guard-notice"></p>

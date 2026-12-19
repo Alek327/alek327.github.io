@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#111d34">
+  <meta name="theme-color" content="#0c162d">
   <meta name="description" content="Oleksandr Galychyn’s research at York University and beyond, including work on energy, land, trade, water, transport, and the circular economy.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Research · Oleksandr Galychyn">
@@ -11,7 +11,7 @@
   <title>Research · Oleksandr Galychyn</title>
   <link rel="stylesheet" href="styles.css?v=20261213-catalogue">
   <link rel="icon" href="assets/monogram.png">
-  <link rel="stylesheet" href="academic-pages.css?v=navy-20261218">
+  <link rel="stylesheet" href="academic-pages.css?v=forum-layout-20261218">
   <script src="research-atlas.js" defer></script>
   <script src="reuse-notice.js" defer></script>
 </head>
@@ -19,14 +19,14 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header" id="top">
     <div class="shell header-inner">
-      <a class="site-name" href="./">Oleksandr Galychyn</a>
+      <a class="site-name" href="./"><img src="assets/monogram.png" width="30" height="30" alt="">Oleksandr Galychyn</a>
       <nav class="primary-nav" aria-label="Main navigation">
         <a href="./">Home</a>
-        <a href="research.html" aria-current="page">Research</a>
         <a href="projects.html">Projects</a>
+        <a href="research.html" aria-current="page">Research</a>
         <a href="publications.html">Publications</a>
         <a href="background.html">Background</a>
-        <a href="contact.html">Contact</a>
+        <a href="contact.html" class="nav-contact">Contact</a>
       </nav>
     </div>
   </header>
@@ -36,99 +36,35 @@
         <h1 id="research-title">Research areas</h1>
         <p><span data-copy-guard data-nosnippet>Ecological economics and industrial ecology help explain where the resources that households and industries use come from and how changes in technology or behaviour affect demand.</span></p>
       </div>
+      <nav class="section-nav" aria-label="Sections in research">
+        <ul>
+          <li><a href="#research">Research areas</a></li>
+          <li><a href="#scales">Research atlas</a></li>
+          <li><a href="#methods">Research methods</a></li>
+          <li><a href="#vienna-network">Vienna case study</a></li>
+        </ul>
+      </nav>
       <div class="area-grid">
         <article class="area-card">
-          <h3>Energy transitions</h3>
+          <h2>Energy transitions</h2>
           <p><span data-copy-guard data-nosnippet>How electric vehicles, different ways of heating buildings, and more efficient equipment affect demand for electricity and fuel.</span></p>
         </article>
         <article class="area-card">
-          <h3>Land use and trade</h3>
+          <h2>Land use and trade</h2>
           <p><span data-copy-guard data-nosnippet>How much land is used to produce goods and services, including imports.</span></p>
         </article>
         <article class="area-card">
-          <h3>Materials and the circular economy</h3>
+          <h2>Materials and the circular economy</h2>
           <p><span data-copy-guard data-nosnippet>How long materials stay in products and infrastructure, and how much can be reused or recovered afterwards.</span></p>
         </article>
         <article class="area-card">
-          <h3>Water and the economy</h3>
+          <h2>Water and the economy</h2>
           <p><span data-copy-guard data-nosnippet>How water shortages affect households and businesses, and how economic changes affect water demand.</span></p>
         </article>
         <article class="area-card">
-          <h3>How cities use resources</h3>
+          <h2>How cities use resources</h2>
           <p><span data-copy-guard data-nosnippet>How cities use energy and materials, and how their industries depend on one another for those resources.</span></p>
         </article>
-      </div>
-    </section>
-
-    <section id="vienna-network" class="section" aria-labelledby="vienna-network-title">
-      <div class="section-head">
-        <h2 id="vienna-network-title">Vienna’s economy as a network</h2>
-        <p>Each dot represents a sector, such as manufacturing or transport. The blue lines show links between sectors. The arrows marked Zi and Yi show inputs from the environment and outputs to it.</p>
-      </div>
-      <figure class="published-network">
-        <a href="vienna-network-figure-1.jpg" aria-label="View the full-size Vienna network figure">
-          <img src="vienna-network-figure-1.jpg" width="700" height="444" loading="lazy" alt="Vienna’s industrial sectors are connected by blue lines inside a dashed boundary. An external input enters on the left and an output exits to the right.">
-        </a>
-        <figcaption>
-          Figure 1 from <a href="https://doi.org/10.1016/j.clpl.2022.100019">Galychyn, Fath, Buonocore, and Franzese (2022)</a>, <cite>Cleaner Production Letters</cite>.
-          © 2022 the authors. <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">Creative Commons Attribution–NonCommercial–NoDerivatives 4.0 International</a>.
-        </figcaption>
-      </figure>
-      <details class="network-key">
-        <summary>Sector codes in the figure</summary>
-        <dl>
-          <div><dt>AGR</dt><dd>Agriculture, forestry, and fishing</dd></div>
-          <div><dt>MIN</dt><dd>Mining and quarrying</dd></div>
-          <div><dt>MAN</dt><dd>Manufacturing</dd></div>
-          <div><dt>EC</dt><dd>Energy and water utilities, sewerage, waste, and remediation</dd></div>
-          <div><dt>CON</dt><dd>Construction</dd></div>
-          <div><dt>WR</dt><dd>Wholesale, retail, and vehicle repair</dd></div>
-          <div><dt>TS</dt><dd>Transport and storage</dd></div>
-          <div><dt>AC</dt><dd>Accommodation and food services</dd></div>
-          <div><dt>INF</dt><dd>Information and communications</dd></div>
-          <div><dt>FIN</dt><dd>Finance and insurance</dd></div>
-          <div><dt>RA</dt><dd>Real estate</dd></div>
-          <div><dt>OBS</dt><dd>Professional, scientific, technical, and business support services</dd></div>
-          <div><dt>ADS</dt><dd>Public administration, defence, and social security</dd></div>
-          <div><dt>ED</dt><dd>Education</dd></div>
-          <div><dt>HS</dt><dd>Health care and social work</dd></div>
-          <div><dt>ER</dt><dd>Arts, entertainment, recreation, and other services</dd></div>
-        </dl>
-      </details>
-    </section>
-
-    <section id="methods" class="section methods-layout" aria-labelledby="methods-title">
-      <div class="methods-intro">
-        <h2 id="methods-title">Research methods</h2>
-        <p><span data-copy-guard data-nosnippet>The research combines economic records with physical measurements, such as tonnes of material, hectares of land, and electricity use.</span></p>
-        <p><span data-copy-guard data-nosnippet>Python and R are used to analyse data, Stella and Vensim to run simulations, and QGIS, a geographic information system, to make maps.</span></p>
-      </div>
-      <div class="method-list">
-        <details open>
-          <summary>Simulating how the economy changes</summary>
-          <p><span data-copy-guard data-nosnippet>System dynamics models show how changes in investment, production, and technology can affect energy use, spending, and jobs over time.</span></p>
-        </details>
-        <details>
-          <summary>Following purchases through supply chains</summary>
-          <p><span data-copy-guard data-nosnippet>Records of what industries buy and sell are linked to measures such as the area of land they use. Multi-regional input–output analysis follows those purchases across regions to estimate where the land use occurs.</span></p>
-          <p><span data-copy-guard data-nosnippet>The Ecological Footprint measures demand on biologically productive land and water. Biocapacity measures how much biological material ecosystems can regenerate and how much waste, such as carbon dioxide, they can absorb. Both can be expressed in global hectares.</span></p>
-        </details>
-        <details>
-          <summary>Measuring a product’s environmental impacts</summary>
-          <p><span data-copy-guard data-nosnippet>Life cycle assessment estimates a product’s environmental impacts from raw material production through manufacture, use, and disposal. A hybrid life cycle assessment combines data on specific processes with tables that cover the wider economy.</span></p>
-        </details>
-        <details>
-          <summary>Tracking materials over time</summary>
-          <p><span data-copy-guard data-nosnippet>This method estimates how much material enters use each year, how much is still in products, and how much could be collected or recycled. The earlier e-bike battery study used this approach.</span></p>
-        </details>
-        <details>
-          <summary>Mapping land use and checking estimates</summary>
-          <p><span data-copy-guard data-nosnippet>Estimates based on infrastructure records and economic data are checked against maps and tested under different assumptions.</span></p>
-        </details>
-        <details>
-          <summary>Studying resource flows within cities</summary>
-          <p><span data-copy-guard data-nosnippet>Ecological network analysis shows how sectors in a city depend on one another. In the Vienna study, it was combined with emergy accounting, which expresses the environmental work that goes into different resources in a common unit.</span></p>
-        </details>
       </div>
     </section>
 
@@ -189,15 +125,103 @@
       </div>
       <p class="atlas-inspiration">The network perspective was inspired by <a href="https://doi.org/10.1006/jtbi.2000.2234">Fath, Patten, and Choi’s study of how ecological functions complement one another</a>.</p>
     </section>
+
+    <section id="methods" class="section methods-layout" aria-labelledby="methods-title">
+      <div class="methods-intro">
+        <h2 id="methods-title">Research methods</h2>
+        <p><span data-copy-guard data-nosnippet>The research combines economic records with physical measurements, such as tonnes of material, hectares of land, and electricity use.</span></p>
+        <p><span data-copy-guard data-nosnippet>Python and R are used to analyse data, Stella and Vensim to run simulations, and QGIS, a geographic information system, to make maps.</span></p>
+      </div>
+      <div class="method-list">
+        <details open>
+          <summary>Simulating how the economy changes</summary>
+          <p><span data-copy-guard data-nosnippet>System dynamics models show how changes in investment, production, and technology can affect energy use, spending, and jobs over time.</span></p>
+        </details>
+        <details>
+          <summary>Following purchases through supply chains</summary>
+          <p><span data-copy-guard data-nosnippet>Records of what industries buy and sell are linked to measures such as the area of land they use. Multi-regional input–output analysis follows those purchases across regions to estimate where the land use occurs.</span></p>
+          <p><span data-copy-guard data-nosnippet>The Ecological Footprint measures demand on biologically productive land and water. Biocapacity measures how much biological material ecosystems can regenerate and how much waste, such as carbon dioxide, they can absorb. Both can be expressed in global hectares.</span></p>
+        </details>
+        <details>
+          <summary>Measuring a product’s environmental impacts</summary>
+          <p><span data-copy-guard data-nosnippet>Life cycle assessment estimates a product’s environmental impacts from raw material production through manufacture, use, and disposal. A hybrid life cycle assessment combines data on specific processes with tables that cover the wider economy.</span></p>
+        </details>
+        <details>
+          <summary>Tracking materials over time</summary>
+          <p><span data-copy-guard data-nosnippet>This method estimates how much material enters use each year, how much is still in products, and how much could be collected or recycled. The earlier e-bike battery study used this approach.</span></p>
+        </details>
+        <details>
+          <summary>Mapping land use and checking estimates</summary>
+          <p><span data-copy-guard data-nosnippet>Estimates based on infrastructure records and economic data are checked against maps and tested under different assumptions.</span></p>
+        </details>
+        <details>
+          <summary>Studying resource flows within cities</summary>
+          <p><span data-copy-guard data-nosnippet>Ecological network analysis shows how sectors in a city depend on one another. In the Vienna study, it was combined with emergy accounting, which expresses the environmental work that goes into different resources in a common unit.</span></p>
+        </details>
+      </div>
+    </section>
+
+    <section id="vienna-network" class="section" aria-labelledby="vienna-network-title">
+      <div class="section-head">
+        <h2 id="vienna-network-title">Vienna’s economy as a network</h2>
+        <p>Each dot represents a sector, such as manufacturing or transport. The blue lines show links between sectors. The arrows marked Zi and Yi show inputs from the environment and outputs to it.</p>
+      </div>
+      <figure class="published-network">
+        <a href="vienna-network-figure-1.jpg" aria-label="View the full-size Vienna network figure">
+          <img src="vienna-network-figure-1.jpg" width="700" height="444" loading="lazy" alt="Vienna’s industrial sectors are connected by blue lines inside a dashed boundary. An external input enters on the left and an output exits to the right.">
+        </a>
+        <figcaption>
+          Figure 1 from <a href="https://doi.org/10.1016/j.clpl.2022.100019">Galychyn, Fath, Buonocore, and Franzese (2022)</a>, <cite>Cleaner Production Letters</cite>.
+          © 2022 the authors. <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">Creative Commons Attribution–NonCommercial–NoDerivatives 4.0 International</a>.
+        </figcaption>
+      </figure>
+      <details class="network-key">
+        <summary>Sector codes in the figure</summary>
+        <dl>
+          <div><dt>AGR</dt><dd>Agriculture, forestry, and fishing</dd></div>
+          <div><dt>MIN</dt><dd>Mining and quarrying</dd></div>
+          <div><dt>MAN</dt><dd>Manufacturing</dd></div>
+          <div><dt>EC</dt><dd>Energy and water utilities, sewerage, waste, and remediation</dd></div>
+          <div><dt>CON</dt><dd>Construction</dd></div>
+          <div><dt>WR</dt><dd>Wholesale, retail, and vehicle repair</dd></div>
+          <div><dt>TS</dt><dd>Transport and storage</dd></div>
+          <div><dt>AC</dt><dd>Accommodation and food services</dd></div>
+          <div><dt>INF</dt><dd>Information and communications</dd></div>
+          <div><dt>FIN</dt><dd>Finance and insurance</dd></div>
+          <div><dt>RA</dt><dd>Real estate</dd></div>
+          <div><dt>OBS</dt><dd>Professional, scientific, technical, and business support services</dd></div>
+          <div><dt>ADS</dt><dd>Public administration, defence, and social security</dd></div>
+          <div><dt>ED</dt><dd>Education</dd></div>
+          <div><dt>HS</dt><dd>Health care and social work</dd></div>
+          <div><dt>ER</dt><dd>Arts, entertainment, recreation, and other services</dd></div>
+        </dl>
+      </details>
+    </section>
+
   </main>
   <footer class="site-footer">
     <div class="shell footer-inner">
+      <div class="footer-identity">
+        <strong>Oleksandr Galychyn</strong>
+        <p>Ecological economics and industrial ecology</p>
+        <a href="#top">Back to top</a>
+      </div>
+      <div>
+        <p class="footer-heading" id="footer-pages">Site directory</p>
+        <nav class="footer-nav" aria-labelledby="footer-pages">
+          <a href="./">Home</a>
+          <a href="projects.html">Projects</a>
+          <a href="research.html">Research</a>
+          <a href="publications.html">Publications</a>
+          <a href="background.html">Background</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+      </div>
       <div id="copyright">
         <p><strong>Copyright and reuse</strong></p>
         <p>© 2026 Oleksandr Galychyn. Permission is required to reproduce or redistribute original website text and diagrams, except as permitted by law.</p>
         <p>The photograph, publications and software are governed by their own licences or terms. <a href="contact.html#contact">Contact for permission requests</a>.</p>
       </div>
-      <a href="#top">Back to top</a>
     </div>
   </footer>
   <p class="copy-guard-notice" role="status" id="copy-guard-notice"></p>
