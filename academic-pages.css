@@ -24,19 +24,9 @@
 
 /* Interactive figures */
 .atlas-interactive {
-  --atlas-highlight: #f4c985;
-  --atlas-accent-dark: #f7d9a6;
-  --atlas-tint: #3c312c;
-}
-.atlas-interactive[data-topic="energy"] {
-  --atlas-highlight: #83dbdd;
-  --atlas-accent-dark: #a9eeee;
-  --atlas-tint: #173b47;
-}
-.atlas-interactive[data-topic="vienna"] {
-  --atlas-highlight: #aabdff;
-  --atlas-accent-dark: #cad6ff;
-  --atlas-tint: #29375b;
+  --atlas-highlight: var(--accent);
+  --atlas-accent-dark: var(--accent-deep);
+  --atlas-tint: var(--soft);
 }
 .atlas-topics {
   display: flex;
@@ -420,23 +410,37 @@ a:hover { color: var(--accent-deep); }
 
 /* Academic navigation, directories and homepage */
 :root {
-  --paper: #101f3c;
-  --intro: #0c162d;
-  --white: #172b4d;
-  --soft: #1c355d;
-  --ink: #f4f7ff;
-  --muted: #c1cde2;
-  --accent: #89d5f1;
-  --accent-deep: #b3e8fa;
-  --line: #364d70;
-  --control-border: #60799e;
-  --action: #235cdb;
-  --action-hover: #184bbf;
-  --energy: #88c9fa;
-  --footprints: #9bdfc5;
-  --forecast: #d2c2fa;
-  --accepted: #f6cf86;
+  color-scheme: light;
+  --paper: #f7f5ef;
+  --intro: #efede6;
+  --white: #fffefa;
+  --soft: #e8eff7;
+  --ink: #18283c;
+  --muted: #48586a;
+  --accent: #245a97;
+  --accent-deep: #173e6c;
+  --line: #d5d9dd;
+  --control-border: #778495;
+  --action: var(--accent);
+  --action-hover: var(--accent-deep);
   --shell: 72rem;
+}
+
+@media screen {
+  .site-header, .cover, .site-footer {
+    color-scheme: dark;
+    --intro: #0c162d;
+    --white: #172b4d;
+    --soft: #1c355d;
+    --ink: #f4f7ff;
+    --muted: #c1cde2;
+    --accent: #9ec9f4;
+    --accent-deep: #cae2fa;
+    --line: #364d70;
+    --control-border: #738cad;
+    color: var(--ink);
+  }
+  .site-footer { color: var(--muted); }
 }
 
 .shell { width: min(var(--shell), calc(100% - 4rem)); }
@@ -505,7 +509,7 @@ a:hover { color: var(--accent-deep); }
 .cover-visual figcaption a:hover { color: var(--accent); }
 
 .home-band { padding-block: clamp(2.2rem, 4.65vw, 4rem); border-bottom: 1px solid var(--line); }
-.home-band--dark { background: var(--intro); }
+.home-band--tinted { background: var(--intro); }
 .home-band--raised { background: var(--white); }
 .band-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem 2rem; margin-bottom: 1.35rem; }
 .band-head h2, .feature-copy h2, .profile-callout h2 {
@@ -520,26 +524,21 @@ a:hover { color: var(--accent-deep); }
   display: flex;
   flex-direction: column;
   justify-content: start;
-  --tile-accent: var(--accent);
   padding: clamp(1rem, 2.5vw, 1.55rem);
   border: 1px solid var(--line);
-  border-top: 2px solid var(--tile-accent);
   border-radius: .5rem;
   background: var(--white);
 }
-.directory-tile[data-theme="energy"] { --tile-accent: var(--energy); }
-.directory-tile[data-theme="footprints"] { --tile-accent: var(--footprints); }
-.directory-tile[data-theme="forecast"] { --tile-accent: var(--forecast); }
-.directory-tile[data-theme="accepted"] { --tile-accent: var(--accepted); }
+.directory-tile[data-theme="accepted"] { border-top: 2px solid var(--accent); }
 .directory-tile h3 { padding-right: 1.6rem; font-size: clamp(1.2rem, 2vw, 1.45rem); }
 .directory-tile h3 a { color: var(--ink); text-decoration: none; }
 .directory-tile h3 a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
 .directory-tile h3 a:hover, .feature-links a:hover { color: var(--accent); }
 .directory-tile:focus-within { outline: 2px solid var(--accent); outline-offset: 3px; }
-.directory-tile:hover { background: var(--soft); }
-.tile-arrow { position: absolute; inset-block-start: .9rem; inset-inline-end: 1.05rem; color: var(--tile-accent); font-weight: 500; }
+.directory-tile:hover { border-color: var(--control-border); background: var(--soft); }
+.tile-arrow { position: absolute; inset-block-start: .9rem; inset-inline-end: 1.05rem; color: var(--accent); font-weight: 500; }
 .directory-tile p { margin-top: .6rem; color: var(--muted); }
-.directory-tile .pub-source { padding-right: 1.45rem; margin: 0 0 .45rem; color: var(--tile-accent); }
+.directory-tile .pub-source { padding-right: 1.45rem; margin: 0 0 .45rem; color: var(--accent-deep); }
 .outputs-deck { grid-template-columns: minmax(0, 1.25fr) repeat(2, minmax(0, 1fr)); }
 .feature-layout { display: grid; grid-template-columns: minmax(0, .93fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4rem); align-items: center; }
 .feature-copy p { color: var(--muted); margin-top: .85rem; }
@@ -586,14 +585,14 @@ a:hover { color: var(--accent-deep); }
 .filters button, .atlas-topics button {
   min-height: 2.75rem;
   padding: .4rem .8rem;
-  border: 1px solid var(--line);
+  border: 1px solid var(--control-border);
   border-radius: .3rem;
-  background: var(--intro);
+  background: var(--white);
   color: var(--ink);
 }
 .filters button[aria-pressed="true"], .atlas-topics button[aria-pressed="true"] {
   border-color: var(--accent);
-  background: var(--white);
+  background: var(--soft);
   color: var(--accent-deep);
 }
 .filter-bar { margin: .8rem 0 1rem; padding: clamp(.7rem, 2vw, 1rem); border: 1px solid var(--line); border-radius: .55rem; background: var(--intro); }
@@ -606,15 +605,12 @@ a:hover { color: var(--accent-deep); }
 }
 .project-card:first-child, .publication:first-child, .career-list li:first-child { border-top: 0; }
 .project-card:target, .publication:target { background: var(--soft); outline: 1px solid var(--accent); outline-offset: -1px; }
-.project-card[data-topics="energy"] .tag { color: var(--energy); }
-.project-card[data-topics="footprints"] .tag { color: var(--footprints); }
-.project-card#enerpredict .tag { color: var(--forecast); }
 .project-heading h3 { font-size: clamp(1.2rem, 2.35vw, 1.48rem); }
+.project-body p { max-width: 73ch; }
 .project-body .project-components { margin-top: .85rem; }
 .project-components > div + div { padding-top: .55rem; border-top: 1px solid var(--line); }
 .publication-list .publication { gap: .5rem 1.15rem; }
-.publication[data-kind~="accepted"] .pub-source { color: var(--accepted); }
-.publication[data-kind~="tools"] .pub-source { color: var(--footprints); }
+.publication[data-kind~="accepted"] .pub-source { color: var(--accent-deep); }
 .pub-year, .career-date { color: var(--accent-deep); }
 .area-grid { gap: .8rem; }
 .area-card {
